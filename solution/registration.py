@@ -8,21 +8,42 @@ Flow (the human handles the garment once, never waits for the AI):
 5 Price suggestion from the store price table → the employee approves or changes it → 6 barcode label.
 """
 
+import base64
 import csv
 import io
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from identify import CATEGORIES, GARMENT_TYPES, QUEUE_STATUS, extract_queue
 from intake import PHOTO_SLOTS, STORES, IntakeError, add_photos, get_item, list_items
-from label import LabelError, label_item
+from label import LabelError, label_item, render_id_tag
 from pricing import (MAX_PRICE, MIN_PRICE, OVERRIDE_REASONS, PricingError, approve_price, fmt_eur, price_history,
                      price_item, send_to_expert)
 from sorting import CONDITION, DEFECTS, REVIEW_STATUSES, TRIAGE, SortingError, confirm_record, sort_item
 
 SAMPLES = Path(__file__).resolve().parent.parent / "context-data" / "sample-inputs" / "garments"
 SLOT_LABELS = {"front": "Front", "back": "Back", "brand": "Brand / care label"}
+
+
+def print_label(png: bytes, item_id: str, what: str) -> None:
+    """Label preview with a Print button (browser print dialog, page sized 50 × 30 mm) and a Download fallback."""
+    b64 = base64.b64encode(png).decode()
+    components.html(f"""
+      <style>
+        @page {{ size: 50mm 30mm; margin: 0; }}
+        @media print {{ button {{ display: none; }} img {{ width: 50mm; height: 30mm; border: none; }} }}
+        body {{ margin: 0; font-family: sans-serif; }}
+        img {{ width: 300px; border: 1px solid #ccc; display: block; margin-bottom: 8px; }}
+        button {{ background: #ff4b4b; color: white; border: 0; border-radius: 8px; padding: 8px 20px;
+                  font-size: 16px; cursor: pointer; }}
+      </style>
+      <img src="data:image/png;base64,{b64}" alt="{item_id}">
+      <button onclick="window.print()">🖨 Print {what}</button>
+    """, height=250)
+    st.download_button(f"Download {what} (PNG, 50×30 mm)", png, file_name=f"{item_id}-{what.replace(' ', '-')}.png",
+                       mime="image/png", key=f"dl_{item_id}_{what}")
 
 
 
@@ -51,10 +72,20 @@ with st.form("sort", clear_on_submit=True):
         except (SortingError, IntakeError) as e:
             st.error(str(e))
         else:
+            st.session_state["tag"] = item.item_id if triage in ("Reuse", "Repair") else None
             if item.status == "to_photo":
                 st.session_state["to_photo"] = item.item_id
+            elif triage == "Repair":
+                st.success(f"{item.item_id}: Repair. Print the ID tag below, clip it on, then take the next garment.")
             else:
-                st.success(f"{item.item_id}: {triage}. No photo needed. Take the next garment.")
+                st.success(f"{item.item_id}: {triage}. No tag, no photo needed. Take the next garment.")
+
+tag_id = st.session_state.get("tag")
+if tag_id:
+    st.subheader(f"ID tag — {tag_id}")
+    st.caption("Clip this on the garment so it can be matched to its record later (review, labelling, back from "
+               "repair). The price label replaces it.")
+    print_label(render_id_tag(get_item(tag_id)), tag_id, "ID tag")
 
 # --------------------------------------------------------------------------- 2 · Photograph (Reuse only)
 photo_id = st.session_state.get("to_photo")
@@ -63,10 +94,19 @@ if photo_id and get_item(photo_id).status == "to_photo":
     st.title(f"2 · Photograph — {photo_id}")
     st.write("Front and brand/care label. Then put the garment on the rail and take the next one; "
              "the AI reads the photos later in a batch.")
-    source = st.radio("Photo source", ["Sample garment", "Upload", "Camera"], horizontal=True)
+    source = st.radio("Photo source", ["Camera", "Upload", "Sample garment (demo)"], horizontal=True)
     photos: dict[str, bytes] = {}
     source_ref = ""
-    if source == "Sample garment":
+    if source == "Camera":
+        slot = st.selectbox("Which side are you photographing?", PHOTO_SLOTS, format_func=SLOT_LABELS.get)
+        shot = st.camera_input("Camera")
+        if shot:
+            st.session_state.setdefault("camera_photos", {})[slot] = shot.getvalue()
+        photos = dict(st.session_state.get("camera_photos", {}))
+        if photos and st.button("Clear camera photos"):
+            st.session_state["camera_photos"] = {}
+            st.rerun()
+    elif source == "Sample garment (demo)":
         garments = sorted(p.name for p in SAMPLES.iterdir() if p.is_dir()) if SAMPLES.exists() else []
         if not garments:
             st.warning("No sample garments found. Run `.venv/bin/python solution/prepare_samples.py` first.")
@@ -77,21 +117,12 @@ if photo_id and get_item(photo_id).status == "to_photo":
                 f = SAMPLES / gid / f"{slot}.jpg"
                 if f.exists():
                     photos[slot] = f.read_bytes()
-    elif source == "Upload":
+    else:
         cols = st.columns(len(PHOTO_SLOTS))
         for col, slot in zip(cols, PHOTO_SLOTS):
             up = col.file_uploader(SLOT_LABELS[slot], type=["jpg", "jpeg", "png", "webp"], key=f"up_{slot}")
             if up:
                 photos[slot] = up.getvalue()
-    else:
-        slot = st.selectbox("Which side are you photographing?", PHOTO_SLOTS, format_func=SLOT_LABELS.get)
-        shot = st.camera_input("Camera")
-        if shot:
-            st.session_state.setdefault("camera_photos", {})[slot] = shot.getvalue()
-        photos = dict(st.session_state.get("camera_photos", {}))
-        if photos and st.button("Clear camera photos"):
-            st.session_state["camera_photos"] = {}
-            st.rerun()
 
     if photos:
         cols = st.columns(len(PHOTO_SLOTS))
@@ -134,7 +165,12 @@ to_review.sort(key=lambda i: i.item_id)
 if not to_review:
     st.caption("Nothing to review.")
 else:
-    rid = st.selectbox(f"{len(to_review)} item(s) to review", [i.item_id for i in to_review])
+    ids = [i.item_id for i in to_review]
+    scanned = st.text_input("Scan or type the ID tag", placeholder="HEL01-261203-0001").strip()
+    if scanned and scanned not in ids:
+        st.warning(f"{scanned} is not waiting for review.")
+    rid = st.selectbox(f"{len(to_review)} item(s) to review", ids,
+                       index=ids.index(scanned) if scanned in ids else 0)
     item = get_item(rid)
     ident = item.extra.get("identification") or {}
     ai, conf, low = ident.get("fields", {}), ident.get("confidence", {}), set(ident.get("low_confidence", []))
@@ -263,10 +299,9 @@ if current and get_item(current).status in PRICE_STAGES:
         else:
             path = Path(item.extra["label"]["path"])
             if path.exists():
-                st.image(str(path), width=400)
-                st.download_button("Download label (PNG, 50×30 mm)", path.read_bytes(),
-                                   file_name=f"{item.item_id}.png", mime="image/png")
-                st.caption("No printer integration in this demo: print the PNG on a label printer.")
+                print_label(path.read_bytes(), item.item_id, "price label")
+                st.caption("Prints through the browser's print dialog (page 50×30 mm): pick the label printer. "
+                           "Replace the ID tag with this label.")
             else:
                 st.warning("Label file missing on disk.")
                 if st.button("Recreate label"):

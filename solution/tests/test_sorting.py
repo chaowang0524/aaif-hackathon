@@ -111,3 +111,10 @@ def test_extract_queue_runs_batch_and_sends_failures_to_manual_review(tmp_path, 
     failed = get_item(bad.item_id, tmp_path)
     assert failed.status == "extract_failed" and "AI down" in failed.extra["identification_error"]
     assert confirm_record(bad.item_id, {"garment_type": "Shirt"}, root=tmp_path).status == "to_price"
+
+
+def test_id_tag_for_repair_item_is_a_50x30mm_png(tmp_path):
+    from label import render_id_tag
+    item = sort_item("HEL01", "Repair", defects=["hole"], root=tmp_path)
+    img = Image.open(io.BytesIO(render_id_tag(item)))
+    assert img.size == (591, 354) and round(img.info["dpi"][0]) == 300

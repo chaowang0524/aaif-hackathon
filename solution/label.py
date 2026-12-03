@@ -1,8 +1,8 @@
-"""Stage 6 — Label: printable barcode price label for an approved item.
+"""Stage 6 — Label: printable barcode price label for an approved item (plus the stage-1 ID tag).
 
 The label is a PNG of about 50 × 30 mm at 300 dpi with a Code128 barcode of the item ID (scanned at the
 till to find the record), the approved price, a short description, size, brand and store code.
-No printer integration: the employee downloads or prints the PNG.
+No printer driver integration: the UI prints the PNG through the browser's print dialog, or downloads it.
 
 Labels are saved to <INTAKE_DATA_DIR>/labels/<item_id>.png.
 """
@@ -69,13 +69,36 @@ def render_label(item: IntakeItem) -> bytes:
     desc = rec.get("description") or rec.get("garment_type") or ""
     d.text((pad, 122), _fit(d, desc, _font(24), W - 2 * pad), font=_font(24), fill="black")
 
-    bc = Code128(item.item_id, writer=ImageWriter()).render(
-        {"module_height": 9.0, "module_width": 0.25, "quiet_zone": 2.0, "font_size": 7,
-         "text_distance": 3.0, "dpi": DPI, "write_text": True, "background": "white"})
+    bc = _barcode(item.item_id)
     bc.thumbnail((W - 2 * pad, H - 160))
     img.paste(bc, ((W - bc.width) // 2, 160))
     d.text((W - pad, H - pad), item.store, font=_font(20), fill="black", anchor="rb")
 
+    out = io.BytesIO()
+    img.save(out, format="PNG", dpi=(DPI, DPI))
+    return out.getvalue()
+
+
+def _barcode(item_id: str):
+    return Code128(item_id, writer=ImageWriter()).render(
+        {"module_height": 9.0, "module_width": 0.25, "quiet_zone": 2.0, "font_size": 7,
+         "text_distance": 3.0, "dpi": DPI, "write_text": True, "background": "white"})
+
+
+def render_id_tag(item: IntakeItem) -> bytes:
+    """Temporary ID tag (same 50 × 30 mm) clipped on a Reuse/Repair garment at sorting, so the garment can be
+    matched to its record later (review, labelling, back from repair). The price label replaces it."""
+    s = item.extra.get("sorting") or {}
+    img = Image.new("RGB", (W, H), "white")
+    d = ImageDraw.Draw(img)
+    pad = 16
+    head = " · ".join(x for x in (s.get("triage"), s.get("condition") and f"cond. {s['condition']}") if x)
+    d.text((pad, pad), _fit(d, head or "ID tag", _font(40), W - 2 * pad), font=_font(40), fill="black")
+    d.text((pad, pad + 54), "NOT A PRICE LABEL", font=_font(24), fill="black")
+    bc = _barcode(item.item_id)
+    bc.thumbnail((W - 2 * pad, H - 120))
+    img.paste(bc, ((W - bc.width) // 2, 110))
+    d.text((W - pad, H - pad), item.store, font=_font(20), fill="black", anchor="rb")
     out = io.BytesIO()
     img.save(out, format="PNG", dpi=(DPI, DPI))
     return out.getvalue()
