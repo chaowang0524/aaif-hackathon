@@ -1,0 +1,15 @@
+# Keep real credentials and local environment files out of the repository.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Add generated/dependency exclusions appropriate to your implementation.
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+.mypy_cache/
