@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Station · Technical flow</title>
+<style>
+  :root {
+    --bg: #f8fafc; --ink: #0f172a; --muted: #64748b; --line: #cbd5e1;
+    --human: #2563eb; --human-bg: #eff6ff;
+    --ai: #7c3aed;    --ai-bg: #f5f3ff;
+    --rule: #16a34a;  --rule-bg: #f0fdf4;
+    --data: #475569;  --data-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 40px 64px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; }
+
+  /* main pipeline */
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; position: relative; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 16px 16px 14px;
+    border: 1px solid var(--line); border-top: 4px solid var(--c);
+    box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 16px rgba(15,23,42,.05);
+    min-height: 150px;
+  }
+  .step:not(:last-child) .card::after {
+    content: "→"; position: absolute; right: -24px; top: 58px;
+    color: #94a3b8; font-size: 20px; font-weight: 600;
+  }
+  .num {
+    display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--c); color: #fff; font-size: 12px; font-weight: 700; margin-right: 6px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 16px; display: flex; align-items: center; }
+  .card p { margin: 0; font-size: 13.5px; color: #334155; }
+  .tag {
+    display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--c); background: var(--cbg); padding: 3px 8px; border-radius: 999px;
+  }
+  .human { --c: var(--human); --cbg: var(--human-bg); }
+  .ai    { --c: var(--ai);    --cbg: var(--ai-bg); }
+  .rule  { --c: var(--rule);  --cbg: var(--rule-bg); }
+  .data  { --c: var(--data);  --cbg: var(--data-bg); }
+
+  /* side notes under a step */
+  .note {
+    font-size: 12.5px; color: #334155; background: var(--cbg); border-radius: 10px;
+    padding: 9px 11px; border-left: 3px solid var(--c);
+  }
+  .note b { color: var(--ink); }
+
+  .ai-card { background: linear-gradient(180deg, #faf5ff, #fff 60%); }
+
+  /* data layer */
+  .down { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; margin: 18px 0 8px; }
+  .down div { text-align: center; color: #94a3b8; font-size: 18px; }
+  .db {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; align-items: stretch;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    box-shadow: 0 6px 16px rgba(15,23,42,.05);
+  }
+  .db .card { min-height: 0; box-shadow: none; }
+  .todo { border-style: dashed; border-top-style: dashed; opacity: .75; }
+
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 1000px) {
+    .flow, .down { grid-template-columns: repeat(2, 1fr); }
+    .step .card::after, .down { display: none; }
+    .db { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sorting Station: from donated garment to price label</h1>
+  <p class="sub">The employee decides at every step that matters. AI does one job, off the sorter's path.</p>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--human)"></i>Employee decides</span>
+    <span><i class="dot" style="background:var(--ai)"></i>AI (GAIK)</span>
+    <span><i class="dot" style="background:var(--rule)"></i>Rule / system</span>
+    <span><i class="dot" style="background:var(--data)"></i>Data</span>
+  </div>
+
+  <div class="flow">
+    <div class="step human">
+      <div class="card">
+        <h3><span class="num">1</span>Sort</h3>
+        <p>Garment in hand: pick Reuse / Export / Repair / Recycle, condition and defects. Gets a unique ID tag.</p>
+        <span class="tag">Employee</span>
+      </div>
+      <div class="note rule" style="--c:var(--rule);--cbg:var(--rule-bg)"><b>Not Reuse?</b> Recorded only. No photo, no AI.</div>
+    </div>
+
+    <div class="step rule">
+      <div class="card">
+        <h3><span class="num">2</span>Photograph</h3>
+        <p>Front + brand/care label. Location data stripped. Item joins the AI queue.</p>
+        <span class="tag">System</span>
+      </div>
+      <div class="note"><b>No waiting.</b> The sorter takes the next garment.</div>
+    </div>
+
+    <div class="step ai">
+      <div class="card ai-card">
+        <h3><span class="num">3</span>AI identifies</h3>
+        <p>GAIK <code>VisionExtractor</code> fills type, brand, size, colour, material, with a confidence per field.</p>
+        <span class="tag">GAIK · batch</span>
+      </div>
+      <div class="note"><b>Unsure = blank.</b> Below 0.6 confidence the field is left empty. If the call fails, the item is typed by hand.</div>
+    </div>
+
+    <div class="step human">
+      <div class="card">
+        <h3><span class="num">4</span>Review</h3>
+        <p>Scan the tag, check each field next to the photos, correct anything wrong.</p>
+        <span class="tag">Employee</span>
+      </div>
+      <div class="note"><b>Confirms</b> personal items were removed.</div>
+    </div>
+
+    <div class="step rule">
+      <div class="card">
+        <h3><span class="num">5</span>Price</h3>
+        <p>Rule from the store's price table: base × brand × condition − defects, with a one-line reason.</p>
+        <span class="tag">Rule · no AI</span>
+      </div>
+      <div class="note human" style="--c:var(--human);--cbg:var(--human-bg)"><b>Employee approves</b> or overrides with a reason. Premium items go to an expert.</div>
+    </div>
+
+    <div class="step rule">
+      <div class="card">
+        <h3><span class="num">6</span>Label</h3>
+        <p>50×30 mm label: price, brand, size, short description, barcode. Printed from the browser.</p>
+        <span class="tag">System</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="down"><div>↓</div><div></div><div></div><div>↓</div><div>↓</div><div>↓</div></div>
+
+  <div class="db">
+    <div class="card data">
+      <h3>Product database</h3>
+      <p>One record per item: photos, AI output, corrections, price history and every override.</p>
+      <span class="tag">SQLite</span>
+    </div>
+    <div class="card human">
+      <h3>Inventory</h3>
+      <p>Work queue, slow stock, find by barcode, mark as sold, CSV export.</p>
+      <span class="tag">Employee / manager</span>
+    </div>
+    <div class="card data todo">
+      <h3>Learn prices from sales</h3>
+      <p>Compare suggested vs final vs sold, propose price-table updates for a manager to approve.</p>
+      <span class="tag">Not built</span>
+    </div>
+  </div>
+
+  <footer>Price table data is synthetic. Stage “Learn” is designed, not implemented.</footer>
+</div>
+</body>
+</html>
