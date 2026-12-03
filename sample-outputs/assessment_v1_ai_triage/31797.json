@@ -1,0 +1,90 @@
+{
+  "input": "context-data/sample-inputs/garments/31797/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The black long-sleeved sweater appears clean and intact, with no visible stains, holes, or significant pilling.",
+    "condition": "4",
+    "garment_type": "Sweater",
+    "category": "",
+    "brand": "ZARA",
+    "size": "S",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none visible",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The garment appears intact and clean with no visible stains, holes, or heavy pilling in the front and back photos."
+    },
+    "triage_reason": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The reason summarizes the visible plain black fabric and absence of apparent defects."
+    },
+    "condition": {
+      "confidence_score": 0.85,
+      "confidence_reason": "Only minor general handling creases are visible; no clear defects are apparent, though the dark fabric limits close inspection."
+    },
+    "garment_type": {
+      "confidence_score": 0.93,
+      "confidence_reason": "Long sleeves, a round neckline, and a pullover shape are visible."
+    },
+    "category": {
+      "confidence_score": 0.45,
+      "confidence_reason": "The photos do not show a department label or enough reliable fit information to determine who the garment is cut for."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "ZARA is clearly printed on the neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The neck label clearly shows S beside EUR."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable care label or material composition is shown."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The visible front, back, and label area are uniformly black without a pattern."
+    },
+    "stains": {
+      "confidence_score": 0.86,
+      "confidence_reason": "No stains are visible, although inspection is limited by the dark fabric and image resolution."
+    },
+    "holes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No holes or tears are visible in the front or back views."
+    },
+    "pilling": {
+      "confidence_score": 0.8,
+      "confidence_reason": "No obvious pilling is visible, but the dark fabric and photographic distance could conceal minor bobbles."
+    },
+    "damage_notes": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No specific visible defects can be identified in the supplied views."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "Only the garment brand label and an unmarked station tag are visible; no personal documents or items are shown."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The black long-sleeved sweater appears clean and intact, with no visible stains, holes, or significant pilling."
+  ],
+  "low_confidence": [
+    "category"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 16.835
+}

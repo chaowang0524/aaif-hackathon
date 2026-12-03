@@ -1,0 +1,1 @@
+The vision model really can't tell the condition of the clothes.

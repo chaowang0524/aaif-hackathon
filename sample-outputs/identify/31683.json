@@ -1,0 +1,71 @@
+{
+  "input": "context-data/sample-inputs/garments/31683/",
+  "photos": [
+    "front",
+    "back"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "purple"
+    ],
+    "pattern": "plain",
+    "description": "Purple ribbed open-front cardigan",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "purple"
+    ],
+    "pattern": "plain",
+    "description": "Purple ribbed open-front cardigan",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both views clearly show a long-sleeved, open-front knit garment with a wide draped collar, consistent with a cardigan."
+    },
+    "category": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The draped open-front cut and fitted long sleeves suggest a ladies' garment, though no readable sizing label confirms this."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "A small white garment label is visible in the front view, but its text is not readable and no other brand label is provided."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No size can be read from the small visible label, and no close-up label image is provided."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition text is readable in either image."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The fabric is a single solid purple colour; the visible ribbing is knit texture rather than a colour pattern."
+    },
+    "description": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The description directly summarizes the clearly visible colour, knit construction, open front and garment type."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.97,
+      "confidence_reason": "No personal items are visible; the white garment label, yellow measuring tapes, cables and station equipment are not personal belongings."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.569
+}

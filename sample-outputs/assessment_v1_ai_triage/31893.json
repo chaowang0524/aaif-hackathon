@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31893/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The beige blouse appears clean and intact on both sides, with only light creasing, so it is suitable for resale.",
+    "condition": "4",
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "beige"
+    ],
+    "pattern": "plain with eyelet sleeve detailing",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.88,
+      "confidence_reason": "Front and back photos show a clean, wearable garment with no evident tears, stains, or other defects requiring repair."
+    },
+    "triage_reason": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The sentence summarizes the visible condition across both photos without relying on unreadable label information."
+    },
+    "condition": {
+      "confidence_score": 0.85,
+      "confidence_reason": "Both sides show minimal visible wear and no clear defects, although close-up fabric condition cannot be assessed."
+    },
+    "garment_type": {
+      "confidence_score": 0.93,
+      "confidence_reason": "The garment has a wide gathered neckline and loose, scalloped eyelet sleeves consistent with a blouse."
+    },
+    "category": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The gathered neckline, flutter sleeves, and scalloped eyelet detailing indicate a ladies' cut."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No brand or care label photo is provided, and no brand marking is readable in either garment view."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No size label is visible, so the printed size cannot be determined."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition is visible in the supplied photos."
+    },
+    "pattern": {
+      "confidence_score": 0.95,
+      "confidence_reason": "The main fabric is a single solid colour; the perforated sleeve edges are decorative construction rather than a printed pattern."
+    },
+    "stains": {
+      "confidence_score": 0.84,
+      "confidence_reason": "No distinct stains are visible on either side, though the resolution and lighting limit detection of faint marks."
+    },
+    "holes": {
+      "confidence_score": 0.94,
+      "confidence_reason": "No unintended holes or tears are visible; openings around the scalloped sleeves are intentional eyelet decoration."
+    },
+    "pilling": {
+      "confidence_score": 0.75,
+      "confidence_reason": "No obvious bobbles are visible, but the photos lack the close-up resolution needed to rule out fine pilling."
+    },
+    "damage_notes": {
+      "confidence_score": 0.85,
+      "confidence_reason": "No clear defects are visible; light wrinkles and creases are present but are not damage."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment, sorting table, and yellow measuring tapes are visible; no personal items appear."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The beige blouse appears clean and intact on both sides, with only light creasing, so it is suitable for resale."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 12.256
+}

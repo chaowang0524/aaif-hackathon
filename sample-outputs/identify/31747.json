@@ -1,0 +1,74 @@
+{
+  "input": "context-data/sample-inputs/garments/31747/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Dress",
+    "category": "Ladies",
+    "brand": "TOMMY HILFIGER",
+    "size": "L",
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "striped",
+    "description": "Black and white striped short-sleeve dress",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Dress",
+    "category": "Ladies",
+    "brand": "TOMMY HILFIGER",
+    "size": "L",
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "striped",
+    "description": "Black and white striped short-sleeve dress",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Front and back photos show a short-sleeved garment with a fitted waist and flared skirt."
+    },
+    "category": {
+      "confidence_score": 0.86,
+      "confidence_reason": "The fitted waist and flared dress silhouette appear cut for ladies; no explicit department label is visible."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The neck label clearly reads TOMMY HILFIGER in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The small label beneath the brand label clearly shows L."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or readable material composition is visible in the supplied photos."
+    },
+    "pattern": {
+      "confidence_score": 1.0,
+      "confidence_reason": "Both full-garment photos show broad black and white stripes."
+    },
+    "description": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The visible silhouette, colours, stripes and short sleeves support this concise description."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No name tag, receipt, document, photo, card, phone or other personal item is visible; only station equipment appears around the garment."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 8.485
+}

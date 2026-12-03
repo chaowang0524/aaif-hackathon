@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31793/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The black dress appears clean and intact in both views, with no visible stains, holes, or significant wear.",
+    "condition": "4",
+    "garment_type": "Dress",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.88,
+      "confidence_reason": "Front and back photos show a clean, wearable dress without obvious stains, holes, or major wear."
+    },
+    "triage_reason": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The stated facts are directly supported by the visible front and back views."
+    },
+    "condition": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The garment appears well preserved with no obvious defects, although the dark fabric limits close inspection."
+    },
+    "garment_type": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The long, fitted one-piece silhouette with a skirt portion is clearly consistent with a dress."
+    },
+    "category": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The fitted waist and dress silhouette indicate a ladies' cut."
+    },
+    "brand": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable garment brand label or label close-up is present."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable garment size label is provided; the small attached white station tag is not treated as a garment label."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable care label or material composition is visible."
+    },
+    "pattern": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Both views show a uniform black fabric without a visible pattern."
+    },
+    "stains": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No stains are discernible on either side, though small marks could be hidden by the dark colour."
+    },
+    "holes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No holes or tears are visible in the front or back views."
+    },
+    "pilling": {
+      "confidence_score": 0.72,
+      "confidence_reason": "No distinct fabric bobbles are visible, but image resolution and the dark textured fabric limit detection."
+    },
+    "damage_notes": {
+      "confidence_score": 0.85,
+      "confidence_reason": "No specific damage is visible in either full-garment view."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Only the garment, a small station tag, measuring tapes, and the table are visible; no personal items are apparent."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The black dress appears clean and intact in both views, with no visible stains, holes, or significant wear."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 13.329
+}

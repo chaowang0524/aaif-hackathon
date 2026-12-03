@@ -1,0 +1,82 @@
+{
+  "input": "context-data/sample-inputs/garments/31821/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Top",
+    "category": "Ladies",
+    "brand": "TWENTY ONE",
+    "size": null,
+    "material": null,
+    "colors": [
+      "pink",
+      "red",
+      "grey",
+      "cream",
+      "navy",
+      "taupe"
+    ],
+    "pattern": "geometric and floral print",
+    "description": "Pink geometric and floral print sleeveless top",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Top",
+    "category": "Ladies",
+    "brand": "TWENTY ONE",
+    "size": null,
+    "material": null,
+    "colors": [
+      "pink",
+      "red",
+      "grey",
+      "cream",
+      "navy",
+      "taupe"
+    ],
+    "pattern": "geometric and floral print",
+    "description": "Pink geometric and floral print sleeveless top",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The front photo clearly shows a sleeveless top with shoulder straps."
+    },
+    "category": {
+      "confidence_score": 0.75,
+      "confidence_reason": "The sleeveless cut and patterned styling suggest a ladies' garment, but no explicit category label is visible."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The readable woven neck label clearly prints 'TWENTY ONE', shown upside down in the close-up."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable garment size label is visible; the handwritten number on the separate paper sorting tag is not treated as a size."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No care label or readable material composition is shown in any photo."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The fabric visibly has a multicoloured all-over print combining geometric shapes and floral motifs."
+    },
+    "description": {
+      "confidence_score": 0.95,
+      "confidence_reason": "The garment's dominant pink colour, sleeveless shape, and mixed geometric and floral print are visible in the front photo."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Only a numbered paper sorting tag and station measuring tapes are visible; no personal items such as a name tag, receipt, document, card, or phone appear."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 12.299
+}

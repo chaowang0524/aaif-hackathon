@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31853/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The cream cardigan appears intact and clean, with wrinkling and slight general wear but no visible stains, holes, tears, or other defects.",
+    "condition": "4",
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream",
+      "off-white"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.92,
+      "confidence_reason": "Front and back views show a wearable garment with no evident stains, holes, tears, or missing buttons; only wrinkling and slight general wear are visible."
+    },
+    "triage_reason": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The reason summarizes the visible condition in both garment views without treating the station tapes or table as garment features."
+    },
+    "condition": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The garment shows wrinkling and slight general wear but no obvious structural defects or soiling in either view."
+    },
+    "garment_type": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The front view shows a long-sleeved knit garment with a V-shaped opening and a decorative buttoned front band, consistent with a cardigan."
+    },
+    "category": {
+      "confidence_score": 0.74,
+      "confidence_reason": "The fitted cut, V-neck, and decorative lace-style front trim suggest a ladies' cardigan, though no sizing label is available to confirm the category."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No brand/care label photo was supplied, and no readable brand marking is visible on the garment."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No size label is visible or supplied, so the printed size cannot be determined."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label is visible, and the material composition cannot be established reliably from the exterior photographs."
+    },
+    "pattern": {
+      "confidence_score": 0.94,
+      "confidence_reason": "The fabric is a single solid colour without repeating motifs; the lace-style trim is construction detail rather than an overall pattern."
+    },
+    "stains": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No distinct stains or discoloured patches are visible across the front, back, or sleeves at the supplied resolution."
+    },
+    "holes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No holes or tears are apparent in the visible front, back, sleeves, neckline, or hems."
+    },
+    "pilling": {
+      "confidence_score": 0.78,
+      "confidence_reason": "No clear fabric bobbles are visible, although fine surface pilling could be difficult to detect at this photographic resolution."
+    },
+    "damage_notes": {
+      "confidence_score": 0.89,
+      "confidence_reason": "Both exterior views show intact seams, hems, sleeves, and visible buttons, with no clear damage beyond wrinkling."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No name tag, receipt, document, photograph, card, phone, or other personal item is visible; the yellow tapes are station equipment."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The cream cardigan appears intact and clean, with wrinkling and slight general wear but no visible stains, holes, tears, or other defects."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 14.243
+}

@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31816/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "T-shirt",
+    "category": "Ladies",
+    "brand": "AMICA",
+    "size": "L",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black V-neck short-sleeve T-shirt",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "T-shirt",
+    "category": "Ladies",
+    "brand": "AMICA",
+    "size": "L",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black V-neck short-sleeve T-shirt",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Front and back photos clearly show a short-sleeved, pullover T-shirt with a V-neck."
+    },
+    "category": {
+      "confidence_score": 0.62,
+      "confidence_reason": "The fitted cut and V-neck suggest a ladies' T-shirt, but no explicit gender marking is visible."
+    },
+    "brand": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The close-up clearly shows AMICA printed on the garment's brand label."
+    },
+    "size": {
+      "confidence_score": 0.9,
+      "confidence_reason": "A small size tab beside the brand label visibly reads L."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable care or composition label is shown, so the material cannot be determined."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The visible front and back are solid black without a visible pattern or print."
+    },
+    "description": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The photos clearly support a short shop-label description based on colour, neckline and sleeve length."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "Only a numbered station sorting ticket is visible; no personal documents, cards, names or other personal items are shown."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 6.559
+}

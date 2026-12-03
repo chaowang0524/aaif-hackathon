@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31771/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The.white short-sleeved V-neck knit top appears clean and intact, with no visible stains, holes or pilling, although it is noticeably creased.",
+    "condition": "4",
+    "garment_type": "Top",
+    "category": "Ladies",
+    "brand": "ellos",
+    "size": "42/44",
+    "material": null,
+    "colors": [
+      "white"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "Noticeable creasing/wrinkling across body and sleeves; no other visible defects.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.86,
+      "confidence_reason": "Front and back views show a clean, intact garment with no visible defects warranting export, repair or recycling."
+    },
+    "triage_reason": {
+      "confidence_score": 0.87,
+      "confidence_reason": "This directly summarizes the visible condition supporting reuse; creasing is cosmetic rather than damage."
+    },
+    "condition": {
+      "confidence_score": 0.8,
+      "confidence_reason": "The garment looks clean and undamaged but is visibly creased; low garment contrast limits detection of very minor wear."
+    },
+    "garment_type": {
+      "confidence_score": 0.88,
+      "confidence_reason": "Front, back and label views clearly show a short-sleeved, ribbed V-neck fine-knit pullover top."
+    },
+    "category": {
+      "confidence_score": 0.72,
+      "confidence_reason": "The fitted V-neck cut and size 42/44 suggest ladieswear, but the label does not explicitly state a category."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The label close-up clearly shows the brand name 'ellos'."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The size '42/44' is clearly printed beside the brand on the label."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No care or composition label is visible, so material cannot be read."
+    },
+    "pattern": {
+      "confidence_score": 0.95,
+      "confidence_reason": "All visible exterior surfaces are a single solid colour without motifs or stripes."
+    },
+    "stains": {
+      "confidence_score": 0.82,
+      "confidence_reason": "No distinct stains are visible in the front, back or collar close-up, though image brightness could conceal faint marks."
+    },
+    "holes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No holes or tears are visible on the body, sleeves, neckline or close-up view."
+    },
+    "pilling": {
+      "confidence_score": 0.8,
+      "confidence_reason": "The collar close-up shows a smooth knit without obvious bobbles, but the full-garment photos are too distant to exclude minor pilling."
+    },
+    "damage_notes": {
+      "confidence_score": 0.82,
+      "confidence_reason": "General creasing is visible across the garment; no other defect is apparent in the supplied views."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "Only a station inventory tag marked '43', the garment label, measuring tapes and station equipment are visible; no personal item is present on the garment."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The.white short-sleeved V-neck knit top appears clean and intact, with no visible stains, holes or pilling, although it is noticeably creased."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 16.088
+}

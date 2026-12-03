@@ -1,0 +1,92 @@
+{
+  "input": "context-data/sample-inputs/garments/31821/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The sleeveless top shows no visible stains, holes or significant wear in the provided views, but the back is only partly visible.",
+    "condition": "4",
+    "garment_type": "Tank top",
+    "category": "Ladies",
+    "brand": "TWENTY ONE",
+    "size": null,
+    "material": null,
+    "colors": [
+      "pink",
+      "cream",
+      "beige",
+      "grey",
+      "navy blue"
+    ],
+    "pattern": "print",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.86,
+      "confidence_reason": "The front appears clean and intact with no evident defects, supporting reuse, although the back is only partially photographed."
+    },
+    "triage_reason": {
+      "confidence_score": 0.86,
+      "confidence_reason": "This sentence directly reflects the visible condition and photographic coverage."
+    },
+    "condition": {
+      "confidence_score": 0.83,
+      "confidence_reason": "No obvious damage or heavy fading is visible, but full assessment is limited by the partially shown back and photo resolution."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The front photo clearly shows a sleeveless top with broad shoulder straps and a scoop neckline."
+    },
+    "category": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The fitted sleeveless cut, scoop neckline and colourful print strongly suggest a ladies' garment; no explicit category label is shown."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The close-up label clearly reads TWENTY ONE when its upside-down orientation is accounted for."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No garment size is printed on the readable brand label; the separate paper marked 95 appears to be a station tag, not a size label."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition is visible in any photo."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "A dense multicoloured geometric and floral-style print is clearly visible across the fabric."
+    },
+    "stains": {
+      "confidence_score": 0.84,
+      "confidence_reason": "No stains are apparent on the fully visible front or partial back, though not all of the back is photographed."
+    },
+    "holes": {
+      "confidence_score": 0.86,
+      "confidence_reason": "No holes or tears are visible in the photographed areas; the back is only partially shown."
+    },
+    "pilling": {
+      "confidence_score": 0.78,
+      "confidence_reason": "No obvious bobbling is visible, but the image resolution and limited back coverage restrict close fabric inspection."
+    },
+    "damage_notes": {
+      "confidence_score": 0.84,
+      "confidence_reason": "No visible defects were found in the photographed areas; the incomplete back view limits certainty."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Only a brand label and a white station paper marked 95 are visible; no personal documents, cards, names or similar items appear."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The sleeveless top shows no visible stains, holes or significant wear in the provided views, but the back is only partly visible."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 16.063
+}

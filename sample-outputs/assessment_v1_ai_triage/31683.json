@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31683/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The dark purple cardigan appears clean and intact, with no visible stains, holes, pilling, or other damage.",
+    "condition": "5",
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": null,
+    "size": "14",
+    "material": null,
+    "colors": [
+      "dark purple"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.92,
+      "confidence_reason": "Front and back views show a clean, intact garment without visible defects that would prevent resale."
+    },
+    "triage_reason": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The sentence summarizes the visible condition shown in both garment photos."
+    },
+    "condition": {
+      "confidence_score": 0.88,
+      "confidence_reason": "Both views show minimal wear and no visible defects, although close-up fabric condition cannot be assessed."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The front view clearly shows an open-front, long-sleeved knitted cardigan with a shawl-style collar."
+    },
+    "category": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The fitted waist, flared hem, and overall cut indicate a ladies' garment, though no demographic is printed on a readable label."
+    },
+    "brand": {
+      "confidence_score": 0.95,
+      "confidence_reason": "Only a small size tag is visible; no readable brand label or brand close-up is provided."
+    },
+    "size": {
+      "confidence_score": 0.85,
+      "confidence_reason": "The small white neckline tag in the front photo appears to be printed with 14, but no close-up is available."
+    },
+    "material": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No readable care label or material composition is shown."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The garment is a single solid colour with ribbed and textured knitting but no multicolour or printed pattern."
+    },
+    "stains": {
+      "confidence_score": 0.93,
+      "confidence_reason": "No stains are visible on the exposed front or back surfaces."
+    },
+    "holes": {
+      "confidence_score": 0.94,
+      "confidence_reason": "No holes or tears are visible in either full-garment view."
+    },
+    "pilling": {
+      "confidence_score": 0.8,
+      "confidence_reason": "No obvious pilling is visible, but the photos lack the close-up resolution needed to detect fine fabric bobbles."
+    },
+    "damage_notes": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No visible damage is apparent on the garment surfaces shown."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "No personal items are visible; the small white garment tag and station equipment are not personal items."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The dark purple cardigan appears clean and intact, with no visible stains, holes, pilling, or other damage."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 17.192
+}

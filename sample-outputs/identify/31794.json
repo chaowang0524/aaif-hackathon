@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31794/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": "FREIQUENTO",
+    "size": null,
+    "material": null,
+    "colors": [
+      "purple"
+    ],
+    "pattern": "plain",
+    "description": "Purple long-sleeve draped open-front knit cardigan",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": "FREIQUENTO",
+    "size": null,
+    "material": null,
+    "colors": [
+      "purple"
+    ],
+    "pattern": "plain",
+    "description": "Purple long-sleeve draped open-front knit cardigan",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Front and back photos clearly show a long-sleeved, open-front knitted cardigan with a draped collar."
+    },
+    "category": {
+      "confidence_score": 0.76,
+      "confidence_reason": "The draped collar, fitted sleeves and overall cut suggest a ladies' garment, but no category marking is readable."
+    },
+    "brand": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The brand is printed vertically on the readable black neck label in the close-up; a small section is crossed by the hanging loop."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No size is readable; the visible white label area is blank and the black label shows only the brand."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No readable care or composition label is present in the photos, so the material cannot be verified."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The garment is a single solid colour throughout, with ribbed texture but no contrasting pattern."
+    },
+    "description": {
+      "confidence_score": 0.96,
+      "confidence_reason": "Visible garment features are a purple plain knit, long sleeves, open front and draped collar."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Only garment labels and sorting-station measuring tapes are visible; no personal items are shown."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.91
+}

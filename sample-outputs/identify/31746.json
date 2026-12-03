@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31746/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": "ZARA",
+    "size": "S",
+    "material": null,
+    "colors": [
+      "Black"
+    ],
+    "pattern": "plain",
+    "description": "Black cropped crew-neck sweater",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": "ZARA",
+    "size": "S",
+    "material": null,
+    "colors": [
+      "Black"
+    ],
+    "pattern": "plain",
+    "description": "Black cropped crew-neck sweater",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.89,
+      "confidence_reason": "Front and back views show a plain black, long-sleeved crew-neck knit garment with a sweater-like construction."
+    },
+    "category": {
+      "confidence_score": 0.78,
+      "confidence_reason": "The cropped cut and label sizes EUR S, USA S and MEX 26 support a ladies' garment, though no explicit gender is printed."
+    },
+    "brand": {
+      "confidence_score": 1.0,
+      "confidence_reason": "ZARA is clearly printed on the neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The readable neck label states EUR S, USA S and MEX 26."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition is visible or readable in any photo."
+    },
+    "pattern": {
+      "confidence_score": 0.94,
+      "confidence_reason": "Both garment views show a solid black surface without a visible design or repeated pattern."
+    },
+    "description": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The photos show a plain black, cropped-looking, long-sleeved crew-neck sweater; the label confirms ZARA but is not needed for this visual description."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "No personal documents, cards, names or photographs are visible. The white card marked 74 appears to be a sorting tag rather than personal information."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.131
+}

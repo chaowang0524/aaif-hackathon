@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31753/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The black tunic is visibly intact and clean, with no apparent stains, holes or significant pilling, so it is suitable for reuse.",
+    "condition": "4",
+    "garment_type": "Tunic",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black",
+      "silver"
+    ],
+    "pattern": "Plain with silver chevron trim",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "None visible; no apparent stains, holes, tears or heavy pilling at photo resolution.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.86,
+      "confidence_reason": "Both sides show a clean, intact garment with no visible damage warranting export, repair, recycling or manual inspection."
+    },
+    "triage_reason": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The stated triage facts are directly visible across the front and back photographs."
+    },
+    "condition": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The garment appears clean and intact with little visible wear, though dark fabric and photo resolution could conceal minor defects."
+    },
+    "garment_type": {
+      "confidence_score": 0.86,
+      "confidence_reason": "A long, loose-fitting knit garment with sleeves and ribbed cuffs is visible, consistent with a tunic."
+    },
+    "category": {
+      "confidence_score": 0.72,
+      "confidence_reason": "The loose, longline cut and decorative metallic neckline trim suggest a ladies' garment, but no sizing label is provided."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No brand or care-label photograph is supplied and no brand text is readable."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No readable size label is supplied."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No readable care label is supplied, so the fabric composition cannot be determined."
+    },
+    "pattern": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The fabric is plainly black, with silver chevron-style edging around the neckline rather than an all-over pattern."
+    },
+    "stains": {
+      "confidence_score": 0.8,
+      "confidence_reason": "No stains are visible on either side, although small marks could be concealed by the dark fabric and lighting."
+    },
+    "holes": {
+      "confidence_score": 0.82,
+      "confidence_reason": "No holes or tears are apparent in the visible front or back panels and sleeves."
+    },
+    "pilling": {
+      "confidence_score": 0.7,
+      "confidence_reason": "No obvious bobbles are visible, but the black fabric and limited image resolution make fine pilling difficult to assess."
+    },
+    "damage_notes": {
+      "confidence_score": 0.8,
+      "confidence_reason": "Inspection of both photographs reveals no clear defects, with minor limitations from lighting and resolution."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No name tag, receipt, document, card or garment-attached personal item is visible; objects at the photograph edges appear to belong to the sorting station."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The black tunic is visibly intact and clean, with no apparent stains, holes or significant pilling, so it is suitable for reuse."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 14.683
+}

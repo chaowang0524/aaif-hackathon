@@ -1,0 +1,74 @@
+{
+  "input": "context-data/sample-inputs/garments/31804/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Shirt",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream",
+      "beige"
+    ],
+    "pattern": "Plain",
+    "description": "Cream long-sleeve button-up shirt",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Shirt",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream",
+      "beige"
+    ],
+    "pattern": "Plain",
+    "description": "Cream long-sleeve button-up shirt",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The photos clearly show a collared, long-sleeve button-front shirt with cuffs."
+    },
+    "category": {
+      "confidence_score": 0.65,
+      "confidence_reason": "The lightweight fabric and cut suggest a ladies' shirt, but no readable label or other definitive evidence confirms the intended category."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The labels in the close-up are too blurred and small to read, so no brand can be verified."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No garment size is legible; the handwritten '86' on the loose paper appears to be a station sorting tag rather than a size label."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The care label is visible but its composition text is not readable, so the material cannot be verified."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both front and back photos show a solid, unpatterned fabric."
+    },
+    "description": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The visible style and colour support a concise description of the garment."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No personal documents or belongings are visible; the numbered paper appears to be a sorting-station tag."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 10.43
+}

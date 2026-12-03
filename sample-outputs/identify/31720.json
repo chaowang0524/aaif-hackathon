@@ -1,0 +1,80 @@
+{
+  "input": "context-data/sample-inputs/garments/31720/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": null,
+    "brand": "joy",
+    "size": null,
+    "material": null,
+    "colors": [
+      "pink",
+      "white",
+      "light green",
+      "grey"
+    ],
+    "pattern": "argyle",
+    "description": "Pink argyle V-neck sweater",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": "joy",
+    "size": null,
+    "material": null,
+    "colors": [
+      "pink",
+      "white",
+      "light green",
+      "grey"
+    ],
+    "pattern": "argyle",
+    "description": "Pink argyle V-neck sweater",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 1.0,
+      "confidence_reason": "The photos clearly show a long-sleeved knitted V-neck sweater."
+    },
+    "category": {
+      "confidence_score": 0.55,
+      "confidence_reason": "Ladies is inferred from the fitted cut and styling; no size or category label is visible to confirm it."
+    },
+    "brand": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The close-up clearly shows the brand name 'joy' printed on the black neck label."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No size is printed on the visible portion of the neck label, and no other readable size label is shown."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care or composition label is visible in any of the photos."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The front clearly displays a large multicolour argyle diamond pattern; the back is plain."
+    },
+    "description": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The visible garment is a pink knitted V-neck sweater with a multicolour argyle front."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No personal items are visible; only the garment and sorting-station surfaces and equipment appear."
+    }
+  },
+  "low_confidence": [
+    "category"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 8.127
+}

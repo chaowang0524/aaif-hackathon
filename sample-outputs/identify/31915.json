@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31915/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "T-shirt",
+    "category": "Ladies",
+    "brand": "H&M",
+    "size": "XS",
+    "material": null,
+    "colors": [
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "White V-neck T-shirt",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "T-shirt",
+    "category": "Ladies",
+    "brand": "H&M",
+    "size": "XS",
+    "material": null,
+    "colors": [
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "White V-neck T-shirt",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Front and back photos clearly show a short-sleeved V-neck T-shirt."
+    },
+    "category": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The fitted cut and EUR/UK XS sizing strongly indicate a ladies' garment."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The readable neck label explicitly shows H&M."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The label clearly prints EUR XS and UK XS."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No material composition is visible on the readable label, so no material can be stated."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The garment is visibly solid white without any pattern."
+    },
+    "description": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The photos clearly show a plain white short-sleeved V-neck T-shirt."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No personal items are visible; only garment labels and sorting-station objects appear."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 7.441
+}

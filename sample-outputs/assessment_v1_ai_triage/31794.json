@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31794/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The purple open-front cardigan appears clean and intact, with no visible stains, holes or significant wear.",
+    "condition": "4",
+    "garment_type": "Cardigan",
+    "category": "Ladies",
+    "brand": "SEIQUENTO",
+    "size": null,
+    "material": null,
+    "colors": [
+      "purple"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.93,
+      "confidence_reason": "Front, back and close-up photos show a clean, intact garment suitable for resale."
+    },
+    "triage_reason": {
+      "confidence_score": 0.93,
+      "confidence_reason": "The reason is directly supported by the visible garment surfaces in all three photos."
+    },
+    "condition": {
+      "confidence_score": 0.86,
+      "confidence_reason": "No noticeable defects are visible, although normal photo resolution limits detection of very minor wear."
+    },
+    "garment_type": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The front photo clearly shows a long-sleeved, open-front knit garment with a shawl-style collar."
+    },
+    "category": {
+      "confidence_score": 0.86,
+      "confidence_reason": "The fitted cut, open draped front and shawl collar strongly indicate a ladies' cardigan."
+    },
+    "brand": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The black neck label in the close-up is legible as SEIQUENTO."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No size marking is readable; the white label area is blank and no separate size label is shown."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No care label or fibre-composition text is visible in the supplied photos."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The garment is a single solid colour; its ribbed texture is knit construction rather than a colour pattern."
+    },
+    "stains": {
+      "confidence_score": 0.91,
+      "confidence_reason": "No stains or discoloured patches are visible on the photographed front, back or neckline."
+    },
+    "holes": {
+      "confidence_score": 0.94,
+      "confidence_reason": "No holes or tears are visible on the body, sleeves, collar or front edges."
+    },
+    "pilling": {
+      "confidence_score": 0.82,
+      "confidence_reason": "No distinct fabric bobbles are visible, though the knit texture and image resolution could conceal very light pilling."
+    },
+    "damage_notes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No visible damage is apparent in the front, back or label close-up photos."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Only the garment, its brand label and station measuring tapes are visible; no personal items or documents appear."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The purple open-front cardigan appears clean and intact, with no visible stains, holes or significant wear."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 13.69
+}

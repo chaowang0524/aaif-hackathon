@@ -1,0 +1,74 @@
+{
+  "input": "context-data/sample-inputs/garments/31711/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Tank top",
+    "category": "Ladies",
+    "brand": "SOC",
+    "size": "38",
+    "material": null,
+    "colors": [
+      "pink",
+      "red"
+    ],
+    "pattern": "print",
+    "description": "Pink tank top with red Focused print",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Tank top",
+    "category": "Ladies",
+    "brand": "SOC",
+    "size": "38",
+    "material": null,
+    "colors": [
+      "pink",
+      "red"
+    ],
+    "pattern": "print",
+    "description": "Pink tank top with red Focused print",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 1.0,
+      "confidence_reason": "The front and back photos clearly show a sleeveless, wide-strap tank top."
+    },
+    "category": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The fitted cut and printed size 38 strongly suggest a ladies' garment, although no explicit category label is readable."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The brand name 'SOC' is clearly readable on the printed neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The size '38' is clearly printed beside the brand name on the neck label."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The small text beneath the brand and size is unreadable, and no legible care label showing material composition is provided."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The garment is plain pink apart from a large red 'Focused' text print on the front."
+    },
+    "description": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The photos clearly support a short description based on the visible colour, style and front print."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No personal items are visible; only the garment, sorting table and station equipment appear in the photos."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.219
+}

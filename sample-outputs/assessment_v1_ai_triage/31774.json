@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31774/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The white-and-black dotted skirt appears clean and intact, with no visible stains, holes, pilling or other damage requiring repair or downgrading.",
+    "condition": "5",
+    "garment_type": "Skirt",
+    "category": "Ladies",
+    "brand": "JACQUELINE de YONG",
+    "size": "42",
+    "material": null,
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "pattern": "Polka dot / dotted",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Front, back and label photos show a clean, intact garment with no visible defects, making it suitable for resale."
+    },
+    "triage_reason": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The stated facts are directly supported by the visible fabric, seams and overall appearance in all three photos."
+    },
+    "condition": {
+      "confidence_score": 0.9,
+      "confidence_reason": "Both sides look clean and well preserved with no visible wear or defects, though fabric feel and unworn areas cannot be checked from photos."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The open waistband, wide flat body and hem clearly show a skirt rather than a top or dress."
+    },
+    "category": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The skirt style, size 42 and readable JACQUELINE de YONG women's label clearly support a ladies garment."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The brand is clearly printed on the label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The number 42 is clearly printed beneath the brand on the same label."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No readable care or composition label is shown, so the material cannot be determined from the label photo."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Both photos clearly show large black polka dots over a dense small black-dot pattern on white fabric."
+    },
+    "stains": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No discoloration or stained areas are visible on either side of the garment."
+    },
+    "holes": {
+      "confidence_score": 0.96,
+      "confidence_reason": "No holes or tears are visible across the fabric or along the shown edges."
+    },
+    "pilling": {
+      "confidence_score": 0.93,
+      "confidence_reason": "The fabric surface and close-up show no visible bobbles or fuzzy pilling."
+    },
+    "damage_notes": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No defects are visible on the front, back or the neckline and waistband close-up."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Only the garment, station measuring tapes, cables and a plain numbered sorting marker are visible; no personal item or identifying document is shown."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The white-and-black dotted skirt appears clean and intact, with no visible stains, holes, pilling or other damage requiring repair or downgrading."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 13.109
+}

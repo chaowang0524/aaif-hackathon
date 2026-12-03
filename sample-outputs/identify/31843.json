@@ -1,0 +1,74 @@
+{
+  "input": "context-data/sample-inputs/garments/31843/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Jacket",
+    "category": "Ladies",
+    "brand": "SOUL RIVER",
+    "size": "14",
+    "material": null,
+    "colors": [
+      "light blue",
+      "dark blue"
+    ],
+    "pattern": "acid wash",
+    "description": "Light blue acid-wash denim jacket with dark blue patches",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Jacket",
+    "category": "Ladies",
+    "brand": "SOUL RIVER",
+    "size": "14",
+    "material": null,
+    "colors": [
+      "light blue",
+      "dark blue"
+    ],
+    "pattern": "acid wash",
+    "description": "Light blue acid-wash denim jacket with dark blue patches",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.99,
+      "confidence_reason": "A long-sleeved, button-front denim jacket with collar and cuffs is clearly visible in the front and back photos."
+    },
+    "category": {
+      "confidence_score": 0.85,
+      "confidence_reason": "The label shows size 14 and the garment has a fitted ladies' cut, though no explicit gender marking is visible."
+    },
+    "brand": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The brand name SOUL RIVER is clearly printed on the readable neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The size 14 is clearly printed on the side of the neck label."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care or composition label is visible; denim appearance alone is insufficient to determine material composition."
+    },
+    "pattern": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The garment has a visibly mottled acid-wash denim finish with solid dark blue patches."
+    },
+    "description": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The colour, acid-wash finish, jacket style and contrasting patches are all directly visible in the photos."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "No personal items are visible; the handwritten 26 tag and measuring tapes appear to be sorting-station items."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 8.691
+}

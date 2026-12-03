@@ -1,0 +1,91 @@
+{
+  "input": "context-data/sample-inputs/garments/31720/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The sweater appears clean and intact on the front and back, with no visible stains, holes or significant wear.",
+    "condition": "4",
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": "joy",
+    "size": null,
+    "material": null,
+    "colors": [
+      "coral pink",
+      "white",
+      "light green",
+      "grey"
+    ],
+    "pattern": "argyle",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.94,
+      "confidence_reason": "Front, back and label close-up show a clean, wearable sweater without visible holes, stains or significant wear."
+    },
+    "triage_reason": {
+      "confidence_score": 0.94,
+      "confidence_reason": "The sentence reflects defects and wear visible across all three garment photos."
+    },
+    "condition": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The knit appears intact and clean with only minor creasing from lying flat and no clearly visible wear."
+    },
+    "garment_type": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The photos show a long-sleeved knitted pullover with a V-neck and ribbed cuffs and hem."
+    },
+    "category": {
+      "confidence_score": 0.68,
+      "confidence_reason": "The V-neck cut, fitted shape and colour scheme suggest a ladies' sweater, but no size or category label is readable."
+    },
+    "brand": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The word 'joy' is clearly printed on the black brand label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The close-up shows only the brand label; no size marking or size label is readable."
+    },
+    "material": {
+      "confidence_score": 0.97,
+      "confidence_reason": "No care label or material composition is visible in any photo."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The front clearly has large diamond-shaped argyle panels with fine crossing lines."
+    },
+    "stains": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No distinct stains are visible on the front, back or neckline close-up."
+    },
+    "holes": {
+      "confidence_score": 0.94,
+      "confidence_reason": "No holes or tears are visible in the knitted body, sleeves, cuffs or neckline."
+    },
+    "pilling": {
+      "confidence_score": 0.84,
+      "confidence_reason": "The close-up shows a generally smooth knit surface without clear bobbles, although very fine pilling could be missed at this resolution."
+    },
+    "damage_notes": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No visible defects are apparent; wrinkling and dark lines on the back appear consistent with folds and shadows."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment and sorting-station surfaces and fixtures are visible; no personal items appear."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The sweater appears clean and intact on the front and back, with no visible stains, holes or significant wear."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 15.761
+}

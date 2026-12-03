@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31859/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Jacket",
+    "category": "Ladies",
+    "brand": "mexx",
+    "size": "XL",
+    "material": null,
+    "colors": [
+      "Black"
+    ],
+    "pattern": "plain",
+    "description": "Black lightweight zip-up jacket",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Jacket",
+    "category": "Ladies",
+    "brand": "mexx",
+    "size": "XL",
+    "material": null,
+    "colors": [
+      "Black"
+    ],
+    "pattern": "plain",
+    "description": "Black lightweight zip-up jacket",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.94,
+      "confidence_reason": "Front and back photos show a long-sleeved, full-zip outer layer with a high collar and elasticated hem."
+    },
+    "category": {
+      "confidence_score": 0.78,
+      "confidence_reason": "The fitted cut, gathered hem and overall styling indicate a ladies' jacket, though no explicit category label is visible."
+    },
+    "brand": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The brand name 'mexx' is readable on the neck label when the upside-down close-up is mentally rotated."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "'XL' is clearly printed on the neck label in the close-up photo."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No readable care or composition label is shown, so the material cannot be determined from the photos."
+    },
+    "pattern": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The garment is a solid dark colour with no printed or woven pattern visible."
+    },
+    "description": {
+      "confidence_score": 0.93,
+      "confidence_reason": "Description is based directly on the visible colour, lightweight construction and full-length front zipper."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No personal items are visible; only the garment, its brand label and station measuring tapes appear."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 10.247
+}

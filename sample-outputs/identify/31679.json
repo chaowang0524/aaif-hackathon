@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31679/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": "",
+    "brand": "ZARA",
+    "size": "EUR S / USA S / MEX 26",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black long-sleeve sweater",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "",
+    "brand": "ZARA",
+    "size": "EUR S / USA S / MEX 26",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black long-sleeve sweater",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Front and back photos clearly show a long-sleeved pullover sweater without a hood or opening."
+    },
+    "category": {
+      "confidence_score": 0.85,
+      "confidence_reason": "No gender designation is readable on the label, and the garment's cut alone does not reliably establish a category."
+    },
+    "brand": {
+      "confidence_score": 1.0,
+      "confidence_reason": "ZARA is clearly printed and readable on the neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The neck label clearly reads EUR S, USA S, MEX 26."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition is visible in the supplied photos."
+    },
+    "pattern": {
+      "confidence_score": 1.0,
+      "confidence_reason": "Both front and back photos show a solid black garment with no visible pattern or print."
+    },
+    "description": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The photos clearly show a plain black sweater with long sleeves and a round neckline."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Only the garment, station equipment, brand label and a numbered sorting tag marked 74 are visible; no personal items are apparent."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 10.766
+}

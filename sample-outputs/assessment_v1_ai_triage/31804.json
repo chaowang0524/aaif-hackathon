@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31804/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The cream long-sleeved shirt is heavily wrinkled but appears clean and intact, with no visible stains, holes or tears.",
+    "condition": "3",
+    "garment_type": "Shirt",
+    "category": "Men",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream",
+      "off-white"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "Heavy wrinkling/creasing throughout; no other visible defects.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The shirt appears intact and free of visible stains or holes; heavy creasing does not make it unwearable."
+    },
+    "triage_reason": {
+      "confidence_score": 0.85,
+      "confidence_reason": "This directly summarizes the visible condition supporting reuse."
+    },
+    "condition": {
+      "confidence_score": 0.84,
+      "confidence_reason": "Front and back photos show heavy wrinkling and visible handling wear, but no clear structural damage or staining."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The front photo clearly shows a collared, button-front garment with long sleeves and chest pockets."
+    },
+    "category": {
+      "confidence_score": 0.62,
+      "confidence_reason": "The straight cut, classic collar and chest-pocket styling suggest a men's shirt, but no readable gender marking is visible."
+    },
+    "brand": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The close-up contains small, blurred garment labels, but no brand name is readable."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No size is readable on the garment labels; the handwritten '98' is on a loose paper station tag and is not treated as the size."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The care labels are visible but their text is too blurred to read any material composition."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both full-garment views show a solid, unpatterned fabric; darker areas correspond to folds and shadows."
+    },
+    "stains": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No distinct stain is visible on the front, back or label close-up; tonal variations appear to be shadows and creasing."
+    },
+    "holes": {
+      "confidence_score": 0.96,
+      "confidence_reason": "No holes or tears are visible in either full-garment view."
+    },
+    "pilling": {
+      "confidence_score": 0.85,
+      "confidence_reason": "No fabric bobbles are apparent, although the resolution limits inspection of fine surface texture."
+    },
+    "damage_notes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "Heavy creasing is evident throughout both views, while no other clear defect is visible."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment, station measuring tapes, garment labels and a numbered sorting tag are visible; no personal item is shown."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The cream long-sleeved shirt is heavily wrinkled but appears clean and intact, with no visible stains, holes or tears."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 16.885
+}

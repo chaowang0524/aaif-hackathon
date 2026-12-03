@@ -1,0 +1,74 @@
+{
+  "input": "context-data/sample-inputs/garments/31740/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Shirt",
+    "category": "Ladies",
+    "brand": "H&M",
+    "size": "EUR 34",
+    "material": null,
+    "colors": [
+      "light blue",
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "Light blue long-sleeve button-up shirt",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Shirt",
+    "category": "Ladies",
+    "brand": "H&M",
+    "size": "EUR 34",
+    "material": null,
+    "colors": [
+      "light blue",
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "Light blue long-sleeve button-up shirt",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Front and back photos clearly show a collared, long-sleeved, button-front shirt."
+    },
+    "category": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The readable EUR 34, US 4 and CN 160/80A sizing, together with the fitted cut, strongly indicates a ladies' garment."
+    },
+    "brand": {
+      "confidence_score": 0.82,
+      "confidence_reason": "An H&M mark is faintly visible on the neck label, though the light embossing reduces legibility."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The neck label clearly reads EUR 34, US 4, CA 4, CN 160/80A and MX 4."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No care or composition label is shown, so the material cannot be read from the photos."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The visible fabric has a solid colour with no stripe, check, floral motif or other print."
+    },
+    "description": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The garment's pale colour, collar, long sleeves and button-front construction are directly visible."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No name tag, receipt, document, photograph, card or phone is visible; only the garment and sorting-station surroundings appear."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 10.093
+}

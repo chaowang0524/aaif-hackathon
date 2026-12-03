@@ -3,7 +3,7 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url=f"{os.environ['VERDA_INFERENCE_BASE_URL']}",
+    base_url=os.environ["VERDA_INFERENCE_BASE_URL"].rstrip("/").removesuffix("/v1") + "/v1",
     api_key=os.environ["VERDA_INFERENCE_API_KEY"],
 )
 

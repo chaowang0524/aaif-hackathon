@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31859/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The blouse is heavily creased but appears intact and clean, with no visible holes, stains or significant wear.",
+    "condition": "4",
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": "me&i",
+    "size": "XL",
+    "material": null,
+    "colors": [
+      "navy blue"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "Heavily creased overall; no visible tears, holes or stains.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.95,
+      "confidence_reason": "Front and back views show an intact, wearable blouse with no visible stains, tears or significant wear; creasing alone does not prevent resale."
+    },
+    "triage_reason": {
+      "confidence_score": 0.95,
+      "confidence_reason": "The sentence summarizes the visible condition supporting reuse."
+    },
+    "condition": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The fabric is heavily creased, but both overall views show minimal wear and no noticeable structural defects."
+    },
+    "garment_type": {
+      "confidence_score": 0.96,
+      "confidence_reason": "Long sleeves, a lightweight woven appearance, gathered neckline and decorative embroidered sleeve panels are visible."
+    },
+    "category": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The blouse silhouette, gathered details and decorative sleeve embroidery indicate a ladies' cut."
+    },
+    "brand": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The brand name 'me&i' is clearly printed on the upside-down neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "'XL' is clearly printed on the neck label in the close-up photo."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the brand/size label is shown; no readable care label or material composition is visible."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The body is a solid dark colour; tonal embroidery on the sleeves is decorative detailing rather than an all-over pattern."
+    },
+    "stains": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No distinct stained areas are visible in the front, back or label close-up photographs."
+    },
+    "holes": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No unintended holes or tears are visible; the openwork sleeve embroidery appears to be part of the design."
+    },
+    "pilling": {
+      "confidence_score": 0.93,
+      "confidence_reason": "The visible woven fabric shows no obvious fabric bobbles on either side."
+    },
+    "damage_notes": {
+      "confidence_score": 0.94,
+      "confidence_reason": "Heavy creasing is visible throughout, while both overall views show no clear tears, holes or stains."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment, garment label and station measuring tapes are visible; no personal items appear."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The blouse is heavily creased but appears intact and clean, with no visible holes, stains or significant wear."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 15.548
+}

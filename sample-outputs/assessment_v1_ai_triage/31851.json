@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31851/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The black-and-white printed blouse appears clean and intact, with no visible stains, holes, pilling or other defects requiring repair.",
+    "condition": "4",
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": "BROADWAY NYC FASHION",
+    "size": "XS",
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "animal print",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.95,
+      "confidence_reason": "Front, back and label photos show a clean, intact garment suitable for resale."
+    },
+    "triage_reason": {
+      "confidence_score": 0.94,
+      "confidence_reason": "The stated triage facts are directly supported by the visible garment surfaces in both full views."
+    },
+    "condition": {
+      "confidence_score": 0.88,
+      "confidence_reason": "Both full views show minimal wear and no visible defects; only ordinary creasing from being laid flat is apparent."
+    },
+    "garment_type": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The photos clearly show a lightweight long-sleeved collared garment with a button-front opening."
+    },
+    "category": {
+      "confidence_score": 0.83,
+      "confidence_reason": "The fitted cut, lightweight fabric, collar and button-front styling are consistent with a ladies' blouse."
+    },
+    "brand": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The brand is legible on the sewn neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.95,
+      "confidence_reason": "The small white size tag immediately above the brand label clearly reads XS."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material-composition text is visible in the supplied label close-up."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "An irregular white animal-spot print is clearly visible across the black fabric in all three photos."
+    },
+    "stains": {
+      "confidence_score": 0.93,
+      "confidence_reason": "No distinct stained or discoloured areas are visible on the front, back or close-up views."
+    },
+    "holes": {
+      "confidence_score": 0.94,
+      "confidence_reason": "The visible front, back, sleeves and close-up fabric show no holes or tears."
+    },
+    "pilling": {
+      "confidence_score": 0.91,
+      "confidence_reason": "The smooth woven-look fabric shows no visible bobbles or fuzzy pilled areas in the supplied photos."
+    },
+    "damage_notes": {
+      "confidence_score": 0.91,
+      "confidence_reason": "No visible defects are apparent in the two full garment views or the label close-up."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment and its sewn labels are visible; the yellow tapes belong to the sorting station."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The black-and-white printed blouse appears clean and intact, with no visible stains, holes, pilling or other defects requiring repair."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 14.7
+}

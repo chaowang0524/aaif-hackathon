@@ -1,0 +1,76 @@
+{
+  "input": "context-data/sample-inputs/garments/31851/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": "BROADWAY",
+    "size": "XS",
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "animal print",
+    "description": "Black and white animal-print long-sleeve blouse",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": "BROADWAY",
+    "size": "XS",
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "animal print",
+    "description": "Black and white animal-print long-sleeve blouse",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.94,
+      "confidence_reason": "Front and back photos show a lightweight long-sleeved collared, button-front blouse."
+    },
+    "category": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The softly draped blouse, fitted shape and styling are consistent with a ladies' garment."
+    },
+    "brand": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The close-up clearly shows BROADWAY printed on the main brand label, photographed upside down."
+    },
+    "size": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The small white size tab above the brand label clearly reads XS."
+    },
+    "material": {
+      "confidence_score": 0.05,
+      "confidence_reason": "No care label or material composition is readable; only the brand and size labels are visible."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The entire garment has a clearly visible black-and-white animal-like abstract print."
+    },
+    "description": {
+      "confidence_score": 0.94,
+      "confidence_reason": "Description summarizes the visible colour, pattern, sleeve length and blouse construction."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment, its labels and station measuring tapes are visible; no personal items appear."
+    }
+  },
+  "low_confidence": [
+    "material"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.284
+}

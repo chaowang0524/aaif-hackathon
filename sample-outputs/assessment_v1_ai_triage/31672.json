@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31672/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The black sweater is intact with no visible holes or stains and only slight lint or pilling, so it appears suitable for resale.",
+    "condition": "4",
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black",
+      "silver"
+    ],
+    "pattern": "Plain with metallic chain trim along the sleeves",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "Minor",
+    "damage_notes": "Slight lint or surface pilling around the neckline and inner collar; no visible holes, tears, or stains.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.9,
+      "confidence_reason": "Front and back views show an intact, wearable garment without obvious major stains, holes, or heavy wear."
+    },
+    "triage_reason": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The stated facts are directly supported by the two full garment views and the collar close-up."
+    },
+    "condition": {
+      "confidence_score": 0.84,
+      "confidence_reason": "The garment has minor surface lint or pilling but no clearly visible structural defects or heavy wear."
+    },
+    "garment_type": {
+      "confidence_score": 0.95,
+      "confidence_reason": "Both full views show a long-sleeved knitted pullover with ribbed cuffs and neckline."
+    },
+    "category": {
+      "confidence_score": 0.67,
+      "confidence_reason": "The fitted-looking cut and metallic chain trim along the sleeves suggest a ladies garment, but no sizing or category label is readable."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The close-up shows only fabric inside the neckline; no brand label or brand text is visible."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No size marking is visible in any of the three photos."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or fibre-composition text is visible; the knitted appearance alone cannot establish the material."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The fabric is solid black, with silver-coloured chain trim along the sleeves rather than a fabric pattern."
+    },
+    "stains": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No clear stains are visible in the front, back, or close-up views, although small marks could be concealed by the dark fabric."
+    },
+    "holes": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No holes or tears are apparent in either full garment view or the neckline close-up."
+    },
+    "pilling": {
+      "confidence_score": 0.76,
+      "confidence_reason": "The close-up shows scattered light fibres and a slightly fuzzy surface, consistent with minor pilling or lint rather than heavy wear."
+    },
+    "damage_notes": {
+      "confidence_score": 0.82,
+      "confidence_reason": "Minor surface fuzz and lint are visible in the close-up; no other definite defects are apparent."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The visible electronics, cables, and measuring tape are station equipment; no personal item belonging in or with the garment is visible."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The black sweater is intact with no visible holes or stains and only slight lint or pilling, so it appears suitable for resale."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 15.878
+}

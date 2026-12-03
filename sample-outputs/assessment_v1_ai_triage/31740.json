@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31740/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The light blue long-sleeved button-front shirt is intact and clean-looking, with no visible stains, holes, or pilling, so it is suitable for resale after ordinary sorting.",
+    "condition": "4",
+    "garment_type": "Shirt",
+    "category": "Ladies",
+    "brand": "H&M",
+    "size": "EUR 34 / US 4 / CA 4 / CN 160/80A / MX 4",
+    "material": null,
+    "colors": [
+      "light blue",
+      "white"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.96,
+      "confidence_reason": "Front and back photos show a complete, clean-appearing garment without visible holes, stains, or significant wear."
+    },
+    "triage_reason": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The stated rationale summarizes the visible condition across the front, back, and label close-up."
+    },
+    "condition": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The garment appears intact and clean but is visibly wrinkled; no material wear or defects are apparent in the supplied views."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The front photo clearly shows a collar, full button placket, long sleeves, and cuffs."
+    },
+    "category": {
+      "confidence_score": 0.95,
+      "confidence_reason": "The size label lists EUR 34, US 4, CA 4, CN 160/80A, and MX 4, consistent with a ladies' garment."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The H&M name is visible on the neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The label explicitly prints EUR 34, US 4, CA 4, CN 160/80A, and MX 4."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The close-up shows only brand and size markings; no material-composition or care-label text is readable."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Both whole-garment photos and the close-up show solid fabric without a visible design."
+    },
+    "stains": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No distinct stains are visible on the front, back, or collar close-up, though lighting and wrinkles can conceal minor discoloration."
+    },
+    "holes": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No holes or tears are visible in the supplied front, back, or close-up views."
+    },
+    "pilling": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No fabric bobbles are visible, including in the high-resolution collar close-up."
+    },
+    "damage_notes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No defects are apparent; wrinkling is visible but is not treated as garment damage."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment and its brand/size label are visible; station equipment is not a personal item."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The light blue long-sleeved button-front shirt is intact and clean-looking, with no visible stains, holes, or pilling, so it is suitable for resale after ordinary sorting."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 13.288
+}

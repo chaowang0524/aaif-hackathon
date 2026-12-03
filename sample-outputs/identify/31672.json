@@ -1,0 +1,77 @@
+{
+  "input": "context-data/sample-inputs/garments/31672/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": null,
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black long-sleeve knit sweater with openwork sleeve trim",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black long-sleeve knit sweater with openwork sleeve trim",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Front and back photos clearly show a long-sleeved knit sweater."
+    },
+    "category": {
+      "confidence_score": 0.58,
+      "confidence_reason": "Ladies is inferred from the fitted cut and decorative openwork sleeve trim, but no readable sizing or category label confirms it."
+    },
+    "brand": {
+      "confidence_score": 0.03,
+      "confidence_reason": "The close-up shows only knitted fabric and the neckline; no brand label or brand text is readable."
+    },
+    "size": {
+      "confidence_score": 0.03,
+      "confidence_reason": "No size label or readable size marking is visible in any photo."
+    },
+    "material": {
+      "confidence_score": 0.03,
+      "confidence_reason": "No care label or material composition text is visible; fabric construction alone cannot establish composition."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The garment body is uniformly black without a repeating pattern, with decorative openwork along the sleeves."
+    },
+    "description": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The photos clearly show a black long-sleeved knit sweater with decorative openwork trim along both sleeves."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No personal items are visible; only the garment and sorting-station equipment appear."
+    }
+  },
+  "low_confidence": [
+    "brand",
+    "category",
+    "material",
+    "size"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 12.193
+}

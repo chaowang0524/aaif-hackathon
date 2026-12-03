@@ -1,0 +1,75 @@
+{
+  "input": "context-data/sample-inputs/garments/31753/",
+  "photos": [
+    "front",
+    "back"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": null,
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "Black knit sweater with embellished sleeve trim",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "black",
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "Black knit sweater with embellished sleeve trim",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The photos clearly show a long-sleeved knitted pullover with ribbed cuffs and hem."
+    },
+    "category": {
+      "confidence_score": 0.45,
+      "confidence_reason": "The cut appears consistent with a ladies' sweater, but there is no readable label or other definitive sizing evidence."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No brand label is visible or readable in either photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No size label is visible or readable in either photo."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition is visible or readable."
+    },
+    "pattern": {
+      "confidence_score": 0.95,
+      "confidence_reason": "The knit fabric is plain black, with decorative light-colored trim along the sleeves rather than an all-over pattern."
+    },
+    "description": {
+      "confidence_score": 0.93,
+      "confidence_reason": "The description reflects the clearly visible black knit construction, long sleeves, and light-colored sleeve embellishments."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.8,
+      "confidence_reason": "No clearly identifiable personal items are visible; the surrounding objects appear to be sorting-station equipment."
+    }
+  },
+  "low_confidence": [
+    "category"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 12.586
+}

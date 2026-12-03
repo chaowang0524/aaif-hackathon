@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31816/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The plain black short-sleeved top shows no obvious stains, holes or heavy wear in the front and back photos, so it is suitable for reuse.",
+    "condition": "4",
+    "garment_type": "Top",
+    "category": "Ladies",
+    "brand": "AMICA",
+    "size": "L",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.84,
+      "confidence_reason": "The garment appears clean, intact and wearable in the front and back photos, with no visible defects affecting resale."
+    },
+    "triage_reason": {
+      "confidence_score": 0.84,
+      "confidence_reason": "The reason summarizes the visible condition without relying on the unreadable material label."
+    },
+    "condition": {
+      "confidence_score": 0.78,
+      "confidence_reason": "No noticeable defects are visible, although the dark fabric and glare limit close inspection; minimal creasing is consistent with very good condition."
+    },
+    "garment_type": {
+      "confidence_score": 0.8,
+      "confidence_reason": "The front photo shows a short-sleeved, V-neck upper-body garment with a simple pull-on shape."
+    },
+    "category": {
+      "confidence_score": 0.7,
+      "confidence_reason": "The fitted short-sleeved V-neck cut and AMICA branding suggest a ladies' garment, but no gender marking is visible."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "AMICA is clearly printed on the brand label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The small adjacent size tab clearly shows L in the label close-up."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or readable material composition is shown in the supplied photos."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both the front and back appear uniformly black without prints, stripes or other patterns."
+    },
+    "stains": {
+      "confidence_score": 0.83,
+      "confidence_reason": "No distinct stains are visible, though inspection is limited by dark fabric, shadows and glare."
+    },
+    "holes": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No holes or tears are apparent on the visible front or back surfaces."
+    },
+    "pilling": {
+      "confidence_score": 0.68,
+      "confidence_reason": "No obvious bobbles are visible, but the photos are not sharp enough to rule out minor pilling on the dark fabric."
+    },
+    "damage_notes": {
+      "confidence_score": 0.83,
+      "confidence_reason": "No definite defects are visible; minor creasing and photo glare are not garment damage."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Only a numbered sorting tag and the garment labels are visible; no personal documents or belongings are shown."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The plain black short-sleeved top shows no obvious stains, holes or heavy wear in the front and back photos, so it is suitable for reuse."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 12.289
+}

@@ -1,0 +1,74 @@
+{
+  "input": "context-data/sample-inputs/garments/31774/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": "JACQUELINE de YONG",
+    "size": "42",
+    "material": null,
+    "colors": [
+      "white",
+      "black"
+    ],
+    "pattern": "dotted",
+    "description": "White sleeveless blouse with black polka dots",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": "JACQUELINE de YONG",
+    "size": "42",
+    "material": null,
+    "colors": [
+      "white",
+      "black"
+    ],
+    "pattern": "dotted",
+    "description": "White sleeveless blouse with black polka dots",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.92,
+      "confidence_reason": "Front and back photos clearly show a sleeveless, lightweight blouse with a rounded neckline."
+    },
+    "category": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The garment's cut and Jacqueline de Yong ladies' branding strongly indicate it is cut for women."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The close-up neck label clearly reads JACQUELINE de YONG."
+    },
+    "size": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The number 42 is clearly printed beneath the brand name on the neck label."
+    },
+    "material": {
+      "confidence_score": 0.97,
+      "confidence_reason": "No care label with a readable fibre composition is visible; the white strip below the neck label is blank in the photo."
+    },
+    "pattern": {
+      "confidence_score": 1.0,
+      "confidence_reason": "Both full-garment photos show large black dots over a dense small black-dot pattern on white fabric."
+    },
+    "description": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The description is directly supported by the visible colour, dotted pattern, sleeveless cut and blouse shape."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "No personal items are visible; the numbered paper tag appears to be a sorting-station label rather than personal information."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 7.31
+}

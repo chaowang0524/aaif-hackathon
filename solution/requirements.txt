@@ -1,0 +1,7 @@
+gaik[extract,parser-cpu,llm-litellm,vision-extract]==0.12.0
+pillow==13.0.0
+pandas==3.1.2
+pyarrow==26.0.1
+streamlit==1.68.0
+python-dotenv==1.2.4
+pytest==9.2.0

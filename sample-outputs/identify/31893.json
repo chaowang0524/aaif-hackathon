@@ -1,0 +1,75 @@
+{
+  "input": "context-data/sample-inputs/garments/31893/",
+  "photos": [
+    "front",
+    "back"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Top",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream"
+    ],
+    "pattern": "plain with eyelet trim",
+    "description": "Cream off-the-shoulder top with eyelet ruffle trim",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Top",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream"
+    ],
+    "pattern": "plain with eyelet trim",
+    "description": "Cream off-the-shoulder top with eyelet ruffle trim",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both photos clearly show a short-sleeved off-the-shoulder top with a straight body and wide ruffled neckline."
+    },
+    "category": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The off-the-shoulder cut and decorative eyelet ruffle strongly indicate a ladies' garment, though no sizing label is visible."
+    },
+    "brand": {
+      "confidence_score": 0.02,
+      "confidence_reason": "No brand label is visible or readable in either photo, so the brand cannot be determined."
+    },
+    "size": {
+      "confidence_score": 0.02,
+      "confidence_reason": "No size label is visible or readable, and size cannot be reliably inferred from the station measuring tapes."
+    },
+    "material": {
+      "confidence_score": 0.02,
+      "confidence_reason": "No care or composition label is visible, so the fabric composition cannot be verified from appearance alone."
+    },
+    "pattern": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The fabric is a single solid colour with no printed or woven motif; the openwork eyelet is decorative trim rather than an overall pattern."
+    },
+    "description": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The colour, off-the-shoulder neckline and scalloped eyelet ruffle are directly visible in the front and back photos."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the garment, sorting table and yellow station measuring tapes are visible; no personal items are present."
+    }
+  },
+  "low_confidence": [
+    "brand",
+    "material",
+    "size"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.689
+}

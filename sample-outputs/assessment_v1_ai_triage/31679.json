@@ -1,0 +1,90 @@
+{
+  "input": "context-data/sample-inputs/garments/31679/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The black Zara sweater appears clean and intact with only light surface lint or fuzz and no visible holes, tears, or distinct stains.",
+    "condition": "4",
+    "garment_type": "Sweater",
+    "category": "Unisex",
+    "brand": "ZARA",
+    "size": "S (EUR S / USA S / MEX 26)",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "Minor",
+    "damage_notes": "Light surface lint or slight fuzz, especially around the neckline; no visible holes, tears, or distinct stains.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.9,
+      "confidence_reason": "Front, back, and close-up photos show a wearable plain black pullover with no visible holes, tears, or distinct stains; only light lint or fuzz is apparent."
+    },
+    "triage_reason": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The sentence summarizes the visible condition evidence supporting reuse."
+    },
+    "condition": {
+      "confidence_score": 0.84,
+      "confidence_reason": "Minimal visible wear is supported by the photos, although the dark, rumpled fabric limits detection of subtle defects."
+    },
+    "garment_type": {
+      "confidence_score": 0.9,
+      "confidence_reason": "Long sleeves, a crew neckline, and ribbed collar, cuffs, and hem are visible and consistent with a sweater."
+    },
+    "category": {
+      "confidence_score": 0.56,
+      "confidence_reason": "The simple small-sized pullover has no clearly gender-specific cut visible, so Unisex is an inference from its general shape."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "ZARA is clearly printed on the neck label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The neck label clearly reads EUR S, USA S, and MEX 26."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Only the brand and size label is readable; no material composition or care label is visible."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both sides show a uniform black fabric without a visible pattern or graphic."
+    },
+    "stains": {
+      "confidence_score": 0.82,
+      "confidence_reason": "No distinct stains are visible, though inspection is limited by the dark colour and folds."
+    },
+    "holes": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No holes or tears are visible on either photographed side or around the neckline."
+    },
+    "pilling": {
+      "confidence_score": 0.61,
+      "confidence_reason": "The close-up shows scattered light flecks and slight fuzz, but distinct fabric bobbles are difficult to confirm at this resolution."
+    },
+    "damage_notes": {
+      "confidence_score": 0.84,
+      "confidence_reason": "Light lint or fuzz is visible in the close-up; no clear structural damage or stains appear in the supplied views."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The white paper marked 74 appears to be a sorting or inventory tag, not a personal item; no personal documents or belongings are visible."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The black Zara sweater appears clean and intact with only light surface lint or fuzz and no visible holes, tears, or distinct stains."
+  ],
+  "low_confidence": [
+    "category"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 20.594
+}

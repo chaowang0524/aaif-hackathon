@@ -1,0 +1,72 @@
+{
+  "input": "context-data/sample-inputs/garments/31771/",
+  "photos": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": "ellos",
+    "size": "42/44",
+    "material": null,
+    "colors": [
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "White V-neck long-sleeve knit sweater",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": "ellos",
+    "size": "42/44",
+    "material": null,
+    "colors": [
+      "white"
+    ],
+    "pattern": "plain",
+    "description": "White V-neck long-sleeve knit sweater",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Front and back photos clearly show a long-sleeved fine-knit garment with a V-neck and ribbed cuffs and hem."
+    },
+    "category": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The fine-knit V-neck style, fit and Ellos size 42/44 strongly suggest a ladies' garment, though no explicit gender marking is visible."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The close-up label clearly reads 'ellos'."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The close-up brand label clearly shows size '42/44'."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No readable care or composition label is present in the photos, so the material cannot be determined."
+    },
+    "pattern": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Both garment views show a solid white knit without prints or other patterns."
+    },
+    "description": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The visible colour, knit construction, neckline and sleeve length are clear in the photos."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.97,
+      "confidence_reason": "No personal items are visible; the paper marked '43' is a station sorting tag, and the tables, tapes and cables are station equipment."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 7.645
+}

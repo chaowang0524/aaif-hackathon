@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31843/",
+  "ok": true,
+  "fields": {
+    "triage": "Export",
+    "triage_reason": "The denim shirt is wearable with no visible holes, but it has a heavily faded acid-wash finish, creasing and a small yellow-brown mark near the lower back hem.",
+    "condition": "3",
+    "garment_type": "Shirt",
+    "category": "Ladies",
+    "brand": "SOUL RIVER",
+    "size": "14",
+    "material": null,
+    "colors": [
+      "light blue",
+      "dark blue"
+    ],
+    "pattern": "acid-wash mottled with solid dark-blue patches",
+    "stains": "Minor",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "Small yellow-brown mark near the lower back hem; general creasing and a heavily washed/faded finish. No tears or missing buttons are visible.",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.82,
+      "confidence_reason": "The shirt is intact and wearable, but its heavily faded finish and a small visible mark make Export the best fit."
+    },
+    "triage_reason": {
+      "confidence_score": 0.85,
+      "confidence_reason": "This directly summarizes the visible condition supporting Export triage."
+    },
+    "condition": {
+      "confidence_score": 0.86,
+      "confidence_reason": "Front and back photos show a complete, wearable shirt with visible creasing, fading and a small mark, consistent with good condition."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The photos clearly show a collared, long-sleeved, button-front shirt with a chest pocket and buttoned cuffs."
+    },
+    "category": {
+      "confidence_score": 0.84,
+      "confidence_reason": "The fitted cut, back darts and labeled size 14 strongly indicate a ladies' shirt, though no explicit gender is printed."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "SOUL RIVER is clearly printed on the brand label in the close-up photo."
+    },
+    "size": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The number 14 is clearly printed on the small size tab attached to the brand label."
+    },
+    "material": {
+      "confidence_score": 0.97,
+      "confidence_reason": "No care or composition label is visible in the label close-up, so the material cannot be read."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The fabric has an obvious mottled acid-wash finish, with solid dark-blue pocket and elbow patches."
+    },
+    "stains": {
+      "confidence_score": 0.68,
+      "confidence_reason": "A small yellow-brown mark is visible near the lower back hem, but its nature and whether it is a stain are not completely clear."
+    },
+    "holes": {
+      "confidence_score": 0.93,
+      "confidence_reason": "No holes or tears are visible in the front, back or label close-up photos."
+    },
+    "pilling": {
+      "confidence_score": 0.9,
+      "confidence_reason": "The visible denim surfaces show no fabric bobbles or pilling."
+    },
+    "damage_notes": {
+      "confidence_score": 0.8,
+      "confidence_reason": "The front and back are visible, allowing the small back mark and general wear to be noted; no structural damage is apparent."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.97,
+      "confidence_reason": "Only the garment, its labels, a handwritten station number and measuring tapes are visible; no personal items are shown."
+    }
+  },
+  "suggested_route": "Export",
+  "route_reasons": [
+    "The denim shirt is wearable with no visible holes, but it has a heavily faded acid-wash finish, creasing and a small yellow-brown mark near the lower back hem."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 20.43
+}

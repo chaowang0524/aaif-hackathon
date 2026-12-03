@@ -1,0 +1,71 @@
+{
+  "input": "context-data/sample-inputs/garments/31793/",
+  "photos": [
+    "front",
+    "back"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": null,
+    "size": "38",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black ribbed knit sweater",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Sweater",
+    "category": "Ladies",
+    "brand": null,
+    "size": "38",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "description": "Black ribbed knit sweater",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.84,
+      "confidence_reason": "The front and back photos show a fitted black knitted upper-body garment consistent with a sweater."
+    },
+    "category": {
+      "confidence_score": 0.72,
+      "confidence_reason": "The fitted, shaped silhouette suggests a ladies' cut, although no category is printed on a readable label."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No brand name is readable; the small white label appears to show only a size."
+    },
+    "size": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The visible white garment label in the front photo appears clearly printed with '38'."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No care label or material composition is readable in either photo."
+    },
+    "pattern": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The garment is uniformly black with no contrasting motif or multicolour pattern visible."
+    },
+    "description": {
+      "confidence_score": 0.88,
+      "confidence_reason": "The description summarizes the visible black colour, knit texture, and sweater-like garment shape."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No name tag, receipt, document, photo, card, phone, or other personal item is visible."
+    }
+  },
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 9.869
+}

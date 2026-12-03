@@ -1,0 +1,88 @@
+{
+  "input": "context-data/sample-inputs/garments/31779/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "Black ZARA short-sleeve T-shirt in very good visible condition, with wrinkling but no apparent stains, holes or other defects.",
+    "condition": "4",
+    "garment_type": "T-shirt",
+    "category": "Unisex",
+    "brand": "ZARA",
+    "size": "EUR S USA S MEX 26",
+    "material": null,
+    "colors": [
+      "black"
+    ],
+    "pattern": "plain",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The front, back and label close-up are sufficient to assess the garment; it appears clean and wearable without visible defects requiring repair."
+    },
+    "triage_reason": {
+      "confidence_score": 0.92,
+      "confidence_reason": "The stated facts are supported by the front, back and collar-label photographs, with no visible stains, holes or heavy wear."
+    },
+    "condition": {
+      "confidence_score": 0.86,
+      "confidence_reason": "Both sides are visible and show only wrinkling/creasing; no clear stains, tears or significant wear are apparent, though dark fabric can conceal minor flaws."
+    },
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The photos clearly show a short-sleeve, crew-neck T-shirt."
+    },
+    "category": {
+      "confidence_score": 0.66,
+      "confidence_reason": "The simple straight-cut crew-neck T-shirt has no gender-specific markings and appears unisex, but the label does not explicitly state a category."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "ZARA is clearly printed on the neck label in the close-up."
+    },
+    "size": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The neck label clearly reads EUR S, USA S and MEX 26."
+    },
+    "material": {
+      "confidence_score": 0.98,
+      "confidence_reason": "No composition or care-label text is visible; the shown label contains only brand, size and manufacturing information."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The visible front and back are a single solid colour without graphics or other patterning."
+    },
+    "stains": {
+      "confidence_score": 0.82,
+      "confidence_reason": "No distinct stains are visible on either side, although small stains could be difficult to distinguish on the dark, wrinkled fabric."
+    },
+    "holes": {
+      "confidence_score": 0.9,
+      "confidence_reason": "No holes or tears are visible in the front, back or collar close-up."
+    },
+    "pilling": {
+      "confidence_score": 0.76,
+      "confidence_reason": "No obvious fabric bobbles are visible, but the dark fabric and limited full-garment resolution make subtle pilling difficult to assess."
+    },
+    "damage_notes": {
+      "confidence_score": 0.86,
+      "confidence_reason": "No clear damage is visible in either full-garment view; wrinkling is evident but is not structural damage."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "The only extra item attached at the collar is a station/inventory paper marked 60; no name tag, receipt, document, photo, card or phone is visible."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "Black ZARA short-sleeve T-shirt in very good visible condition, with wrinkling but no apparent stains, holes or other defects."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 14.583
+}

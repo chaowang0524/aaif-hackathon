@@ -1,0 +1,89 @@
+{
+  "input": "context-data/sample-inputs/garments/31747/",
+  "ok": true,
+  "fields": {
+    "triage": "Reuse",
+    "triage_reason": "The striped dress shows no visible stains, holes, tears or significant pilling in the front and back photos, with only ordinary creasing from being laid flat.",
+    "condition": "4",
+    "garment_type": "Dress",
+    "category": "Ladies",
+    "brand": "TOMMY HILFIGER",
+    "size": "L",
+    "material": null,
+    "colors": [
+      "navy blue",
+      "white"
+    ],
+    "pattern": "striped",
+    "stains": "None",
+    "holes": "None",
+    "pilling": "None",
+    "damage_notes": "none",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "triage": {
+      "confidence_score": 0.95,
+      "confidence_reason": "Front, back and label views show a complete, clean-looking dress with a functional-looking zipper and no visible damage requiring another route."
+    },
+    "triage_reason": {
+      "confidence_score": 0.94,
+      "confidence_reason": "The sentence summarizes the visible condition supporting reuse."
+    },
+    "condition": {
+      "confidence_score": 0.9,
+      "confidence_reason": "Both sides show minimal visible wear and no clear defects; slight creasing is consistent with handling rather than damage."
+    },
+    "garment_type": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The full photos show a one-piece sleeveless garment with a fitted bodice and flared skirt."
+    },
+    "category": {
+      "confidence_score": 0.91,
+      "confidence_reason": "The fitted waist, flared skirt and dress silhouette indicate a ladies' cut, although gender is not printed on the visible label."
+    },
+    "brand": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The neck label clearly reads TOMMY HILFIGER."
+    },
+    "size": {
+      "confidence_score": 0.99,
+      "confidence_reason": "The small size tab beneath the brand label clearly shows L."
+    },
+    "material": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No readable care or composition label is shown; the close-up only makes the brand and size labels legible."
+    },
+    "pattern": {
+      "confidence_score": 0.99,
+      "confidence_reason": "Broad navy-blue and white stripes are clearly visible across the entire garment."
+    },
+    "stains": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No distinct stains are visible in either full-garment view, though minor marks could be hidden by folds or image resolution."
+    },
+    "holes": {
+      "confidence_score": 0.95,
+      "confidence_reason": "No holes or tears are visible on the photographed front or back surfaces."
+    },
+    "pilling": {
+      "confidence_score": 0.88,
+      "confidence_reason": "No obvious fabric bobbles are visible, including in the neckline close-up, but the full photos are not detailed enough to exclude very fine pilling everywhere."
+    },
+    "damage_notes": {
+      "confidence_score": 0.92,
+      "confidence_reason": "No clear defects are visible; ordinary creasing from lying flat is present and is not recorded as damage."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.99,
+      "confidence_reason": "No personal items or documents are visible; the measuring tapes, cables and equipment belong to the sorting station."
+    }
+  },
+  "suggested_route": "Reuse",
+  "route_reasons": [
+    "The striped dress shows no visible stains, holes, tears or significant pilling in the front and back photos, with only ordinary creasing from being laid flat."
+  ],
+  "low_confidence": [],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 16.377
+}

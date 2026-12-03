@@ -13,3 +13,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 .mypy_cache/
+
+# Local runtime data (item DB, photos, dataset cache)
+data/

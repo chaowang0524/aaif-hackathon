@@ -1,0 +1,25 @@
+garment_id,brand,category,type,cut,size,pattern,colors,material,season,usage,price,condition,pilling,holes,stains,smell,comment
+31679,Zara,Ladies,Sweater,Cropped,S,None,Black,"60% cotton, 40% polyester",All,Export,<50,2,5,None,Minor,None,Test 74
+31683,Free Quent,Ladies,Cardigan,Long,S,None,Purple,Not available,All,Export,50-100,4,5,None,Minor,None,Test 87
+31797,H&M,Ladies,Sweater,Cropped,S,Plain,Black,56% Cott 44% Poly,All,Export,<50,2,2,,Yes,,Test 74
+31753,Missing,Ladies,Sweater,Oversize,52,Other,Black,"69% viscose, 31% Polyamide",All,Export,<50,3,5,None,Minor,None,test 41
+31711,Soc (Stadium),Ladies,Training top,Tight,38,None,Pink;Red,"95% cotton, 5% elastane",All,Export,<50,3,5,Minor,Minor,None,test 37
+31672,Missing,Ladies,Sweater,C-collar,None,None,Black,"69% viscose, 31% polyamid",None,Export,50-100,3,3,None,Minor,None,Test 41
+31804,H&M,Ladies,Shirt,Collar,36,Plain,Beige,100% Poly,All,Recycle,<50,2,5,,No,,Test 86
+31816,Not Applicable,Ladies,T-shirt,Tight,L,Plain,Black,100% Visc,All,Recycle,<50,2,3,,No,,Test 63
+31851,Not Applicable,Ladies,Blouse,Collar,XS,Animal print,Blue;White,100% Poly,All,Recycle,<50,2,5,,No,,Test 4
+31779,Zara,Ladies,T-shirt,C-collar,S,None,Black,100% cotton,All,Recycle,<50,1,5,None,None,Minor,test 60
+31793,Not Applicable,Ladies,Dress,C-collar,None,None,Black,100% Acry,None,Recycle,<50,2,4,,No,,Test 83
+31821,Not Applicable,Ladies,Top,V-collar,M,Floral print,White;Pink;Blue;Beige;Brown;Multicolor,100 % Visc,All,Recycle,<50,2,5,,Yes,,Test 56
+31746,Zara,Ladies,Sweater,C-collar,S,None,Black,"60% cotton, 40% polyester",All,Repair,<50,3,1,None,None,None,test 74
+31794,Free quent,Ladies,Cardigan,Regular,S,None,Purple,76%   Visc 24% Poly,None,Repair,<50,3,3,,Yes,,Test 87
+31747,Not in the list,Ladies,Dress,Loose,L,Striped,White;Blue,"68% viscose, 27% polyamide, 5% elastane",Summer,Repair,50-100,3,1,None,Minor,None,"test 89, small size"
+31915,H&M,Ladies,T-shirt,V-collar,XS,Plain,White,"60% cotton, 40% polyester",All,Repair,<50,2,3,,No,,Test 97
+31853,Not Applicable,Ladies,Blazer,Regular,M,Plain,Beige,100% Linnen,All,Repair,<50,3,5,,Yes,,Test 6
+31859,Me & I,Ladies,Blouse,Loose,M,Plain,Black,100% Cott,All,Repair,50-100,3,5,,Yes,,Test 21
+31843,Not Applicable,Ladies,Shirt,Collar,44,Plain,Blue,100% Cott,All,Reuse,50-100,5,5,,No,,Test 92
+31771,Ellos,Ladies,Top,V-collar,42,None,White,"50% viscose, 50% acrylic",Spring,Reuse,50-100,5,5,None,None,Minor,"test 43, detergent smell"
+31740,H&M,Ladies,Shirt,Regular,34,None,Blue;White,"67% cotton, 30% polyamide, 3% elastane",All,Reuse,100-150,5,5,None,None,None,test 13
+31720,Alice Bizous (Joy),Ladies,Sweater,V-collar,L,Other,White;Pink;Green;Multicolor,100% cotton,None,Reuse,50-100,4,5,None,None,None,test 26
+31893,KappAhl,Ladies,Blouse,Loose,None,None,Beige,"95% Polyester, 5% elastane",All,Reuse,50-100,4,5,,No,,Test 20
+31774,Not in the list,Ladies,Top,C-collar,42,Dots,Black;White,100% polyester,Summer,Reuse,50-100,5,5,None,None,Minor,"test 51, detergent smell"

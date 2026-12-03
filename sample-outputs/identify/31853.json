@@ -1,0 +1,77 @@
+{
+  "input": "context-data/sample-inputs/garments/31853/",
+  "photos": [
+    "front",
+    "back"
+  ],
+  "ok": true,
+  "fields": {
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream",
+      "off-white"
+    ],
+    "pattern": "Plain",
+    "description": "Cream long-sleeve button blouse with tonal front trim",
+    "personal_items_visible": false
+  },
+  "raw": {
+    "garment_type": "Blouse",
+    "category": "Ladies",
+    "brand": null,
+    "size": null,
+    "material": null,
+    "colors": [
+      "cream",
+      "off-white"
+    ],
+    "pattern": "Plain",
+    "description": "Cream long-sleeve button blouse with tonal front trim",
+    "personal_items_visible": false
+  },
+  "confidence": {
+    "garment_type": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Front and back photos clearly show a lightweight long-sleeved blouse with a round neckline and button closure."
+    },
+    "category": {
+      "confidence_score": 0.78,
+      "confidence_reason": "The fitted cut, neckline and decorative front trim suggest a ladies' blouse, though no sizing label is visible to confirm this."
+    },
+    "brand": {
+      "confidence_score": 0.05,
+      "confidence_reason": "No brand or care label is visible or readable in either photo, so the brand cannot be determined."
+    },
+    "size": {
+      "confidence_score": 0.03,
+      "confidence_reason": "No size label is visible or readable in the provided front and back photos."
+    },
+    "material": {
+      "confidence_score": 0.03,
+      "confidence_reason": "No care label is visible; fabric composition cannot be reliably identified from appearance alone."
+    },
+    "pattern": {
+      "confidence_score": 0.96,
+      "confidence_reason": "The fabric is a single pale colour without a repeated print; only tonal decorative trim is visible."
+    },
+    "description": {
+      "confidence_score": 0.97,
+      "confidence_reason": "The description directly reflects the visible colour, sleeves, buttons and decorative trim."
+    },
+    "personal_items_visible": {
+      "confidence_score": 0.98,
+      "confidence_reason": "Only the garment, sorting table and yellow measuring tapes are visible; no personal items are present."
+    }
+  },
+  "low_confidence": [
+    "brand",
+    "material",
+    "size"
+  ],
+  "model": "kimi-k3-1-pro",
+  "duration_s": 8.157
+}
