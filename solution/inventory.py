@@ -14,7 +14,8 @@ from intake import get_item, list_items, update_item
 from pricing import MAX_PRICE
 
 STATUS_LABELS = {
-    "intake": "Registered", "identified": "Identified", "to_price": "Waiting for price",
+    "intake": "Registered", "to_photo": "Waiting for photo", "to_identify": "Waiting for AI",
+    "identified": "Waiting for review", "extract_failed": "Waiting for review (AI failed)", "to_price": "Waiting for price",
     "approved": "Price approved", "labelled": "On shelf", "sold": "Sold",
     "expert_review": "Expert / online", "export": "Export", "repair": "Repair", "recycle": "Recycle",
 }

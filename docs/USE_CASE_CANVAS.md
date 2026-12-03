@@ -34,7 +34,7 @@ labelling and digital inventory management)
 
 ## Inputs
 
-- **From the employee:** 1–3 photos per item (front, back, brand/care label), an optional text remark (what a
+- **From the employee:** the sorting decision first; for Reuse items 1–3 photos (front, back, brand/care label), an optional text remark (what a
   photo can't show), the sorting decision, condition grade A/B/C, defects, and the final price.
 - **Reference data:**
   - store price table: base price per garment type, brand tiers, price points (versioned CSV files);
@@ -48,9 +48,10 @@ labelling and digital inventory management)
 
 | # | Step | Who | Human check |
 |---|---|---|---|
-| 1 | Intake: photos + remark; metadata stripped; unique item ID | Employee | — |
-| 2 | Identify: photos → product record with per-field confidence and reason (GAIK `VisionExtractor`) | AI | Fields under 0.6 confidence left blank; possible personal items flagged |
-| 3 | Sort ◆: Reuse / Export / Repair / Recycle, condition, defects; confirm or correct the AI record | Employee | Every correction logged; personal-item removal must be confirmed |
+| 1 | Sort ◆: garment in hand: Reuse / Export / Repair / Recycle, condition, defects; unique item ID. No AI | Employee | The judgement the AI could not make (21% agreement) stays fully human |
+| 2 | Photograph (Reuse only): front + brand/care label; metadata stripped; item joins the AI queue | Employee | — |
+| 3 | Extract (batch): photos → product record with per-field confidence and reason (GAIK `VisionExtractor`), items in parallel | AI | Fields under 0.6 confidence left blank; possible personal items flagged; failures go to manual entry |
+| 3b | Review ◆: confirm or correct the AI record | Employee | Every correction logged; personal-item removal must be confirmed |
 | 4 | Price: rule from the store price table, with a readable reason; high-value flag | Rule (no AI) | — |
 | 5 | Approve ◆: accept, or type another price | Employee | Any change needs a reason; high-value items can go to online sale / expert |
 | 6 | Label: barcode price label + saved record | System | — |
@@ -82,7 +83,8 @@ size 67% correct), and the person holding the item makes every judgement.
   - the store's own price table and brand list (two CSV files that managers can edit);
   - label printer and till integration for production.
 - **Barriers:**
-  - speed at volume: about 10 s of AI time per item, which runs while the sorter handles the garment;
+  - speed at volume: about 10 s of AI time per item; it runs as a batch, so the sorter never waits, and
+    Export / Repair / Recycle items need no photo or AI call; time per item vs. manual is not yet measured;
   - trust: confidence scores and blank-when-unsure help;
   - integration with the existing till and inventory systems;
   - extending beyond clothing (ceramics, books, electronics need their own fields and price tables).

@@ -1,8 +1,11 @@
 """Sorting-station demo UI. Run: .venv/bin/streamlit run solution/app.py
 
-Flow: 1 Intake (photos + remark) → 3 AI identification (pre-fills the product record) →
-2 the employee sorts (triage, condition, defects) and confirms or corrects the record →
-4 price suggestion from the store price table → 5 the employee approves or changes it → 6 barcode label.
+Flow (the human handles the garment once, never waits for the AI):
+1 Sort: the employee, holding the garment, decides triage, condition and defects. No AI.
+2 Photograph: only Reuse items: front + brand/care label. Then the next garment.
+3 AI extraction (batch): the AI reads type, brand, size, material for all queued items in parallel.
+4 Review: an employee confirms or corrects each AI record (unsure fields are left blank).
+5 Price suggestion from the store price table → the employee approves or changes it → 6 barcode label.
 """
 
 import csv
@@ -11,12 +14,12 @@ from pathlib import Path
 
 import streamlit as st
 
-from identify import CATEGORIES, GARMENT_TYPES, identify_item
-from intake import PHOTO_SLOTS, STORES, IntakeError, create_intake, get_item, list_items
+from identify import CATEGORIES, GARMENT_TYPES, QUEUE_STATUS, extract_queue
+from intake import PHOTO_SLOTS, STORES, IntakeError, add_photos, get_item, list_items
 from label import LabelError, label_item
 from pricing import (MAX_PRICE, MIN_PRICE, OVERRIDE_REASONS, PricingError, approve_price, fmt_eur, price_history,
                      price_item, send_to_expert)
-from sorting import CONDITION, DEFECTS, TRIAGE, SortingError, record_sorting
+from sorting import CONDITION, DEFECTS, REVIEW_STATUSES, TRIAGE, SortingError, confirm_record, sort_item
 
 SAMPLES = Path(__file__).resolve().parent.parent / "context-data" / "sample-inputs" / "garments"
 SLOT_LABELS = {"front": "Front", "back": "Back", "brand": "Brand / care label"}
@@ -28,90 +31,127 @@ with st.sidebar:
     store = st.selectbox("Store", list(STORES), format_func=lambda c: f"{c} — {STORES[c]}")
     st.caption("Demo store codes are fictional. Sample photos: Zenodo Second-Hand Fashion "
                "dataset (CC-BY-4.0, RISE / Wargön Innovation / Myrorna).")
-    st.caption("AI: identifies the garment from photos. Employee: decides triage, condition and price.")
+    st.caption("Employee: decides triage, condition and price. AI: only extracts brand, size, material and "
+               "type from photos of Reuse items, in a batch.")
 
-# --------------------------------------------------------------------------- 1 · Intake
-st.title("1 · Intake")
-st.write("Photograph the item. Add a remark only for what a photo can't show "
-         "(e.g. *zipper broken*, *smells of smoke*).")
+# --------------------------------------------------------------------------- 1 · Sort (human only)
+st.title("1 · Sort")
+st.write("Hold the garment and decide. No AI here: condition needs the garment in hand "
+         "(the AI agreed with human sorters on only 21% of items and spotted 0 of 13 stains).")
 
-source = st.radio("Photo source", ["Sample garment", "Upload", "Camera"], horizontal=True)
-photos: dict[str, bytes] = {}
-source_ref = ""
-
-if source == "Sample garment":
-    garments = sorted(p.name for p in SAMPLES.iterdir() if p.is_dir()) if SAMPLES.exists() else []
-    if not garments:
-        st.warning("No sample garments found. Run `.venv/bin/python solution/prepare_samples.py` first.")
-    else:
-        gid = st.selectbox("Sample garment", garments)
-        source_ref = f"dataset:garment/{gid}"
-        for slot in PHOTO_SLOTS:
-            f = SAMPLES / gid / f"{slot}.jpg"
-            if f.exists():
-                photos[slot] = f.read_bytes()
-elif source == "Upload":
-    cols = st.columns(len(PHOTO_SLOTS))
-    for col, slot in zip(cols, PHOTO_SLOTS):
-        up = col.file_uploader(SLOT_LABELS[slot], type=["jpg", "jpeg", "png", "webp"], key=f"up_{slot}")
-        if up:
-            photos[slot] = up.getvalue()
-else:
-    slot = st.selectbox("Which side are you photographing?", PHOTO_SLOTS, format_func=SLOT_LABELS.get)
-    shot = st.camera_input("Camera")
-    if shot:
-        st.session_state.setdefault("camera_photos", {})[slot] = shot.getvalue()
-    photos = dict(st.session_state.get("camera_photos", {}))
-    if photos and st.button("Clear camera photos"):
-        st.session_state["camera_photos"] = {}
-        st.rerun()
-
-if photos:
-    cols = st.columns(len(PHOTO_SLOTS))
-    for col, slot in zip(cols, PHOTO_SLOTS):
-        if slot in photos:
-            col.image(photos[slot], caption=SLOT_LABELS[slot], width="stretch")
+with st.form("sort", clear_on_submit=True):
+    triage = st.radio("Where does it go?", list(TRIAGE), format_func=lambda t: f"{t} — {TRIAGE[t]}", index=None)
+    condition = st.radio("Condition (required for Reuse)", list(CONDITION),
+                         format_func=lambda c: f"{c} — {CONDITION[c]}", index=None, horizontal=True)
+    defects = st.multiselect("Defects found", DEFECTS)
+    remark = st.text_input("Remark (optional)", max_chars=500, placeholder="e.g. small hole under left arm")
+    if st.form_submit_button("Save decision", type="primary"):
+        try:
+            item = sort_item(store, triage, condition, defects, remark)
+        except (SortingError, IntakeError) as e:
+            st.error(str(e))
         else:
-            col.caption(f"{SLOT_LABELS[slot]}: no photo")
+            if item.status == "to_photo":
+                st.session_state["to_photo"] = item.item_id
+            else:
+                st.success(f"{item.item_id}: {triage}. No photo needed. Take the next garment.")
 
-remark = st.text_input("Remark (optional)", max_chars=500, placeholder="e.g. small hole under left arm")
-
-if st.button("Register item", type="primary", disabled=not photos):
-    try:
-        item = create_intake(store, photos, remark, source_ref)
-    except IntakeError as e:
-        st.error(str(e))
-    else:
-        st.session_state.pop("camera_photos", None)
-        st.session_state["current"] = item.item_id
-        with st.spinner("AI is identifying the garment…"):
-            try:
-                identify_item(item)
-            except Exception as e:  # AI down or bad answer: the employee fills the record by hand
-                st.warning(f"AI identification failed ({type(e).__name__}). Fill in the record by hand.")
-
-# --------------------------------------------------------------------------- 2 · Sort & confirm
-current = st.session_state.get("current")
-if current:
+# --------------------------------------------------------------------------- 2 · Photograph (Reuse only)
+photo_id = st.session_state.get("to_photo")
+if photo_id and get_item(photo_id).status == "to_photo":
     st.divider()
-    item = get_item(current)
-    st.title(f"2 · Sort & confirm — {item.item_id}")
+    st.title(f"2 · Photograph — {photo_id}")
+    st.write("Front and brand/care label. Then put the garment on the rail and take the next one; "
+             "the AI reads the photos later in a batch.")
+    source = st.radio("Photo source", ["Sample garment", "Upload", "Camera"], horizontal=True)
+    photos: dict[str, bytes] = {}
+    source_ref = ""
+    if source == "Sample garment":
+        garments = sorted(p.name for p in SAMPLES.iterdir() if p.is_dir()) if SAMPLES.exists() else []
+        if not garments:
+            st.warning("No sample garments found. Run `.venv/bin/python solution/prepare_samples.py` first.")
+        else:
+            gid = st.selectbox("Sample garment", garments)
+            source_ref = f"dataset:garment/{gid}"
+            for slot in PHOTO_SLOTS:
+                f = SAMPLES / gid / f"{slot}.jpg"
+                if f.exists():
+                    photos[slot] = f.read_bytes()
+    elif source == "Upload":
+        cols = st.columns(len(PHOTO_SLOTS))
+        for col, slot in zip(cols, PHOTO_SLOTS):
+            up = col.file_uploader(SLOT_LABELS[slot], type=["jpg", "jpeg", "png", "webp"], key=f"up_{slot}")
+            if up:
+                photos[slot] = up.getvalue()
+    else:
+        slot = st.selectbox("Which side are you photographing?", PHOTO_SLOTS, format_func=SLOT_LABELS.get)
+        shot = st.camera_input("Camera")
+        if shot:
+            st.session_state.setdefault("camera_photos", {})[slot] = shot.getvalue()
+        photos = dict(st.session_state.get("camera_photos", {}))
+        if photos and st.button("Clear camera photos"):
+            st.session_state["camera_photos"] = {}
+            st.rerun()
+
+    if photos:
+        cols = st.columns(len(PHOTO_SLOTS))
+        for col, slot in zip(cols, PHOTO_SLOTS):
+            if slot in photos:
+                col.image(photos[slot], caption=SLOT_LABELS[slot], width="stretch")
+            else:
+                col.caption(f"{SLOT_LABELS[slot]}: no photo")
+
+    if st.button("Save photos → AI queue", type="primary", disabled=not photos):
+        try:
+            add_photos(photo_id, photos, QUEUE_STATUS, source_ref)
+        except IntakeError as e:
+            st.error(str(e))
+        else:
+            st.session_state.pop("camera_photos", None)
+            st.session_state.pop("to_photo", None)
+            st.rerun()
+
+# --------------------------------------------------------------------------- 3 · AI extraction (batch)
+st.divider()
+st.title("3 · AI extraction (batch)")
+queued = list_items(status=QUEUE_STATUS, limit=10_000)
+st.write(f"**{len(queued)}** photographed item(s) waiting for the AI. The AI only reads type, brand, size and "
+         "material; it does not judge condition or price.")
+if st.button(f"Run AI on {len(queued)} item(s)", disabled=not queued):
+    bar = st.progress(0.0, text="AI is reading the labels…")
+    results = extract_queue(on_done=lambda n, total: bar.progress(n / total, text=f"{n}/{total} done"))
+    failed = [i for i, r in results.items() if r != "ok"]
+    if failed:
+        st.warning(f"AI failed on {len(failed)} item(s): {', '.join(failed)}. They are in the review queue to fill "
+                   "in by hand.")
+    st.rerun()
+
+# --------------------------------------------------------------------------- 4 · Review the AI records
+st.divider()
+st.title("4 · Review records")
+to_review = [i for s in REVIEW_STATUSES for i in list_items(status=s, limit=10_000)]
+to_review.sort(key=lambda i: i.item_id)
+if not to_review:
+    st.caption("Nothing to review.")
+else:
+    rid = st.selectbox(f"{len(to_review)} item(s) to review", [i.item_id for i in to_review])
+    item = get_item(rid)
     ident = item.extra.get("identification") or {}
     ai, conf, low = ident.get("fields", {}), ident.get("confidence", {}), set(ident.get("low_confidence", []))
+    s = item.extra.get("sorting", {})
 
     left, right = st.columns([1, 2])
     with left:
         for slot in PHOTO_SLOTS:
             if slot in item.photos:
                 st.image(item.photos[slot], caption=SLOT_LABELS[slot], width="stretch")
-        if item.remark:
-            st.info(f"Remark: {item.remark}")
-
     with right:
-        if item.status not in ("intake", "identified"):
-            s = item.extra.get("sorting", {})
-            st.success(f"Sorted as **{s.get('triage')}** → status `{item.status}`. "
-                       f"{len(s.get('overrides', {}))} AI field(s) corrected.")
+        st.info(f"Sorter's decision: **{s.get('triage')}**, condition **{s.get('condition')}**"
+                + (f", defects: {', '.join(s['defects'])}" if s.get("defects") else "")
+                + (f". Remark: {item.remark}" if item.remark else ""))
+        if item.status == "extract_failed":
+            st.warning(f"AI extraction failed ({item.extra.get('identification_error', 'unknown')}). "
+                       "Fill in the record by hand.")
         if ai.get("personal_items_visible"):
             st.error("AI flagged possible personal items (name tag, receipt, document…). "
                      "Remove them; they are not stored.")
@@ -125,14 +165,7 @@ if current:
         def pick(options: list[str], value) -> int | None:
             return options.index(value) if value in options else None
 
-        with st.form("sorting"):
-            st.subheader("Your decision")
-            triage = st.radio("Where does it go?", list(TRIAGE), format_func=lambda t: f"{t} — {TRIAGE[t]}",
-                              index=None, horizontal=False)
-            condition = st.radio("Condition (required for Reuse)", list(CONDITION),
-                                 format_func=lambda c: f"{c} — {CONDITION[c]}", index=None, horizontal=True)
-            defects = st.multiselect("Defects found", DEFECTS)
-
+        with st.form(f"review_{rid}"):
             st.subheader("Product record (AI pre-filled — check it)")
             c1, c2 = st.columns(2)
             rec = {
@@ -152,22 +185,23 @@ if current:
             if low:
                 st.caption(f"Left blank because the AI was unsure: {', '.join(sorted(low))}")
             removed = st.checkbox("Personal items removed", value=False) if ai.get("personal_items_visible") else False
-
-            if st.form_submit_button("Confirm", type="primary"):
+            if st.form_submit_button("Confirm record → price", type="primary"):
                 try:
-                    done = record_sorting(item.item_id, triage, rec, condition if condition else None,
-                                          defects, removed)
+                    confirm_record(rid, rec, removed)
                 except SortingError as e:
                     st.error(str(e))
                 else:
+                    st.session_state["current"] = rid
                     st.rerun()
+
+current = st.session_state.get("current")
 
 # --------------------------------------------------------------------------- 4–6 · Price, approve, label
 PRICE_STAGES = ("to_price", "approved", "labelled", "expert_review")
 if current and get_item(current).status in PRICE_STAGES:
     st.divider()
     item = get_item(current)
-    st.title(f"4 · Price & 5 · Approve — {item.item_id}")
+    st.title(f"5 · Price & approve — {item.item_id}")
     st.caption("The price comes from the store's price table (SYNTHETIC demo table), not from the AI. "
                "You make the final decision.")
 

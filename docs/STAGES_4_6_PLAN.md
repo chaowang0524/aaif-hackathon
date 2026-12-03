@@ -1,6 +1,6 @@
 # Stages 4–6 plan: Price → Approve → Label (not implemented yet)
 
-Picks up items with status `to_price` (set by `sorting.record_sorting` when triage = Reuse).
+Picks up items with status `to_price` (set by `sorting.confirm_record` after a Reuse item's AI record is reviewed).
 Inputs available on the item (`items.extra["sorting"]`): `record.garment_type`, `record.brand`,
 `record.category`, `record.size`, `record.description`, `condition` (A/B/C), `defects` (list).
 

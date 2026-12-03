@@ -1,8 +1,13 @@
-"""Stage 2 — Triage (human decision) + confirmation of the AI product record.
+"""Stage 1 — Sort (human only) and stage 4 — Review the AI-extracted record.
 
-The employee is holding the garment, so they decide where it goes and in what condition it is; the AI
-record (stage 3) is shown pre-filled and the employee confirms or corrects it. Every correction is
-logged as an override (the KPI for how much the AI can be trusted, per field).
+Why this order (measured, see sample-outputs/assessment_v1_ai_triage.md): the AI agreed with human
+sorters on triage in 21% of items and spotted 0 of 13 stains, because condition needs the garment in hand.
+So the employee sorts first, holding the garment, with no AI and no waiting. Only items for our store
+(Reuse) are photographed; the AI then reads brand, size and material from the photos in a batch, and an
+employee confirms that record later. Export / repair / recycle items get a record (for volume figures) but
+no photos and no AI call.
+
+Every correction of an AI field is logged as an override (the KPI for how far the AI extraction can be trusted).
 """
 
 from __future__ import annotations
@@ -10,7 +15,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
-from intake import get_item, update_item
+from intake import create_intake, get_item, update_item
 
 TRIAGE = {
     "Reuse": "Sell in our store",
@@ -20,23 +25,23 @@ TRIAGE = {
 }
 CONDITION = {"A": "Like new", "B": "Good, light wear", "C": "Fair, visible wear"}  # needed for Reuse (pricing)
 DEFECTS = ["stain", "hole", "pilling", "smell", "broken zip/button", "faded", "open seam"]
-NEXT_STATUS = {"Reuse": "to_price", "Export": "export", "Repair": "repair", "Recycle": "recycle"}
+NEXT_STATUS = {"Reuse": "to_photo", "Export": "export", "Repair": "repair", "Recycle": "recycle"}
+REVIEW_STATUSES = ("identified", "extract_failed")  # waiting for an employee to confirm the record
 
 
 class SortingError(ValueError):
     pass
 
 
-def record_sorting(
-    item_id: str,
+def sort_item(
+    store: str,
     triage: str,
-    record: dict,
     condition: str | None = None,
     defects: list[str] | None = None,
-    personal_items_removed: bool = False,
+    remark: str = "",
     root: Path | None = None,
 ):
-    """Store the employee's triage and confirmed record. Returns the updated item."""
+    """Register the employee's sorting decision as a new item. Reuse items go on to be photographed."""
     if triage not in TRIAGE:
         raise SortingError(f"Pick a triage outcome: {', '.join(TRIAGE)}")
     if triage == "Reuse" and condition not in CONDITION:
@@ -46,8 +51,22 @@ def record_sorting(
     unknown = set(defects or []) - set(DEFECTS)
     if unknown:
         raise SortingError(f"Unknown defect(s): {sorted(unknown)}")
+    sorting = {
+        "triage": triage,
+        "condition": condition,
+        "defects": sorted(defects or []),
+        "decided_by": "employee",
+        "decided_at": datetime.now().isoformat(timespec="seconds"),
+    }
+    return create_intake(store, {}, remark, root=root, require_photo=False,
+                         status=NEXT_STATUS[triage], extra={"sorting": sorting})
 
+
+def confirm_record(item_id: str, record: dict, personal_items_removed: bool = False, root: Path | None = None):
+    """Store the employee-confirmed product record (AI pre-filled). The item moves on to pricing."""
     item = get_item(item_id, root)
+    if item.status not in REVIEW_STATUSES:
+        raise SortingError(f"Item {item_id} is not waiting for review (status {item.status})")
     ident = item.extra.get("identification") or {}
     ai = ident.get("fields", {})
     if ai.get("personal_items_visible") and not personal_items_removed:
@@ -60,16 +79,13 @@ def record_sorting(
         if k in ai and _norm(ident.get("raw", {}).get(k)) != _norm(v)
     }
     sorting = {
-        "triage": triage,
-        "condition": condition,
-        "defects": sorted(defects or []),
+        **item.extra.get("sorting", {}),
         "record": record,
         "overrides": overrides,
         "personal_items_removed": personal_items_removed,
-        "decided_by": "employee",
-        "decided_at": datetime.now().isoformat(timespec="seconds"),
+        "record_confirmed_at": datetime.now().isoformat(timespec="seconds"),
     }
-    return update_item(item_id, NEXT_STATUS[triage], {"sorting": sorting}, root)
+    return update_item(item_id, "to_price", {"sorting": sorting}, root)
 
 
 def _norm(v):

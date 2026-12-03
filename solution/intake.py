@@ -1,7 +1,8 @@
-"""Stage 1 — Intake: register a donated item with its photos and an optional remark.
+"""Item store: one record per sorted donation, plus its (cleaned) photos.
 
-No AI here. Intake cleans the photos (drops EXIF metadata such as GPS location, resizes) and
-creates an item record with status `intake` that the next stage (triage) picks up.
+No AI here. Photos are cleaned (EXIF metadata such as GPS location dropped, resized). Every sorted
+item gets a record (so triage volumes are counted); only items for our store (Reuse) get photos,
+added afterwards with `add_photos`.
 
 Storage (config via env, defaults under <repo>/data/, which git ignores):
     INTAKE_DATA_DIR   root folder for items.db and photos/<item_id>/<slot>.jpg
@@ -100,6 +101,9 @@ def create_intake(
     source_ref: str = "",
     root: Path | None = None,
     now: datetime | None = None,
+    require_photo: bool = True,
+    status: str = "intake",
+    extra: dict | None = None,
 ) -> IntakeItem:
     """Validate input, store cleaned photos and insert the item record. Returns the new item."""
     if store not in STORES:
@@ -108,7 +112,7 @@ def create_intake(
     if unknown:
         raise IntakeError(f"Unknown photo slot(s): {sorted(unknown)}")
     photos = {slot: raw for slot, raw in photos.items() if raw}
-    if not photos:
+    if require_photo and not photos:
         raise IntakeError("At least one photo is required")
     remark = (remark or "").strip()
     if len(remark) > MAX_REMARK_CHARS:
@@ -128,7 +132,8 @@ def create_intake(
                 path = photo_dir / f"{slot}.jpg"
                 path.write_bytes(data)
                 paths[slot] = str(path)
-            item = IntakeItem(item_id, store, now.isoformat(timespec="seconds"), paths, remark, source_ref)
+            item = IntakeItem(item_id, store, now.isoformat(timespec="seconds"), paths, remark, source_ref,
+                              status, dict(extra or {}))
             conn.execute(
                 "INSERT INTO items (item_id, store, created_at, status, remark, photos, source_ref, extra)"
                 " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
@@ -179,6 +184,35 @@ def update_item(item_id: str, status: str, extra_updates: dict, root: Path | Non
             extra = {**json.loads(r["extra"]), **extra_updates}
             conn.execute("UPDATE items SET status = ?, extra = ? WHERE item_id = ?",
                          (status, json.dumps(extra, default=str), item_id))
+    finally:
+        conn.close()
+    return get_item(item_id, root)
+
+
+def add_photos(item_id: str, photos: dict[str, bytes], status: str, source_ref: str = "",
+               root: Path | None = None) -> IntakeItem:
+    """Attach cleaned photos to an existing item and move it to `status`."""
+    unknown = set(photos) - set(PHOTO_SLOTS)
+    if unknown:
+        raise IntakeError(f"Unknown photo slot(s): {sorted(unknown)}")
+    photos = {slot: raw for slot, raw in photos.items() if raw}
+    if not photos:
+        raise IntakeError("At least one photo is required")
+    cleaned = {slot: prepare_photo(raw) for slot, raw in photos.items()}
+    root = root or data_dir()
+    item = get_item(item_id, root)
+    photo_dir = root / "photos" / item_id
+    photo_dir.mkdir(parents=True, exist_ok=True)
+    paths = dict(item.photos)
+    for slot, data in cleaned.items():
+        path = photo_dir / f"{slot}.jpg"
+        path.write_bytes(data)
+        paths[slot] = str(path)
+    conn = connect(root)
+    try:
+        with conn:
+            conn.execute("UPDATE items SET photos = ?, status = ?, source_ref = ? WHERE item_id = ?",
+                         (json.dumps(paths), status, source_ref or item.source_ref, item_id))
     finally:
         conn.close()
     return get_item(item_id, root)

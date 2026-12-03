@@ -1,4 +1,4 @@
-"""Stage 3 — Identify: photos → structured product record (AI data capture).
+"""Stage 3 — AI extraction: label photos → structured product record, run as a batch (AI data capture only).
 
 GAIK use: the schema is built with `FieldSpec` / `ExtractionRequirements` / `create_extraction_model`
 (fixed enums, so values match the store's categories), and the photos go to `VisionExtractor` with
@@ -6,12 +6,15 @@ GAIK use: the schema is built with `FieldSpec` / `ExtractionRequirements` / `cre
 
 Scope decision (measured, see sample-outputs/assessment_v1_ai_triage.md): from overhead sorting-table
 photos the AI could not judge condition or triage (21% triage agreement, 0/13 stains spotted), but it
-identifies type, brand, size and material well. So the AI only does identification; triage, condition
-and defects are the employee's call (stage 2, `sorting.py`).
+identifies type, brand, size and material well. So the AI only extracts the record; triage, condition
+and defects are the employee's call (stage 1, `sorting.py`), made before any photo is taken.
+
+`extract_queue` processes every photographed item in parallel, so the sorter never waits for the AI.
 """
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -19,7 +22,7 @@ from gaik.software_components.extractor import ExtractionRequirements, FieldSpec
 from gaik.software_components.vision_extractor import VisionExtractor
 
 from gaik_llm import vision_config
-from intake import IntakeItem, update_item
+from intake import IntakeItem, list_items, update_item
 
 GARMENT_TYPES = [
     "Top", "T-shirt", "Tank top", "Blouse", "Shirt", "Tunic", "Sweater", "Cardigan", "Hoodie",
@@ -125,3 +128,28 @@ def identify_item(item: IntakeItem, root: Path | None = None) -> Identification:
     ident = identify_photos(paths, item.remark)
     update_item(item.item_id, "identified", {"identification": ident.__dict__}, root)
     return ident
+
+
+QUEUE_STATUS = "to_identify"  # photographed, waiting for the AI batch
+
+
+def extract_queue(root: Path | None = None, workers: int = 4, on_done=None) -> dict[str, str]:
+    """Run the AI on every queued item, in parallel. A failed item goes to review as 'extract_failed',
+    so the employee fills the record by hand. Returns {item_id: 'ok' | error}."""
+    queue = list_items(root, status=QUEUE_STATUS, limit=10_000)
+
+    def one(item: IntakeItem) -> tuple[str, str]:
+        try:
+            identify_item(item, root)
+            return item.item_id, "ok"
+        except Exception as e:  # AI down or bad answer: the record is typed by hand at review
+            update_item(item.item_id, "extract_failed", {"identification_error": f"{type(e).__name__}: {e}"}, root)
+            return item.item_id, f"{type(e).__name__}"
+
+    results = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for item_id, outcome in pool.map(one, queue):
+            results[item_id] = outcome
+            if on_done:
+                on_done(len(results), len(queue))
+    return results
