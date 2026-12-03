@@ -40,6 +40,8 @@ def sort_item(
     defects: list[str] | None = None,
     remark: str = "",
     root: Path | None = None,
+    now: datetime | None = None,
+    source_ref: str = "",
 ):
     """Register the employee's sorting decision as a new item. Reuse items go on to be photographed."""
     if triage not in TRIAGE:
@@ -56,9 +58,9 @@ def sort_item(
         "condition": condition,
         "defects": sorted(defects or []),
         "decided_by": "employee",
-        "decided_at": datetime.now().isoformat(timespec="seconds"),
+        "decided_at": (now or datetime.now()).isoformat(timespec="seconds"),
     }
-    return create_intake(store, {}, remark, root=root, require_photo=False,
+    return create_intake(store, {}, remark, source_ref, root=root, now=now, require_photo=False,
                          status=NEXT_STATUS[triage], extra={"sorting": sorting})
 
 

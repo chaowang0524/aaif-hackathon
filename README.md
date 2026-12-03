@@ -118,6 +118,11 @@ export VERDA_KIMI=...                 # optional, key for the vision model
 | `.venv/bin/python solution/prepare_samples.py` | Rebuilds the 24 sample garments (seeded; downloads the ~225 MB source split) |
 
 Runtime data (item database `items.db`, photos, labels) goes to `data/` (git-ignored), or `INTAKE_DATA_DIR`.
+
+`.venv/bin/python solution/seed_demo_data.py [N]` fills the database with **SYNTHETIC** demo items (random
+sorting decisions, dates, price overrides and sales; AI records reused from the saved real outputs in
+`sample-outputs/identify/`, no model call) so the Inventory page has stock and sales to show. The live demo is
+seeded with it: those items have source `synthetic-demo:…` and the remark "SYNTHETIC demo data".
 The price table is read from `context-data/reference-data/` (or `PRICE_TABLE_DIR`).
 
 **Failure handling:** if the AI call fails, the employee fills in the record by hand; invalid decisions
