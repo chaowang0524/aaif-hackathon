@@ -54,7 +54,8 @@ labelling and digital inventory management)
 | 4 | Price: rule from the store price table, with a readable reason; high-value flag | Rule (no AI) | — |
 | 5 | Approve ◆: accept, or type another price | Employee | Any change needs a reason; high-value items can go to online sale / expert |
 | 6 | Label: barcode price label + saved record | System | — |
-| 7–8 | Sale → learn: sold price and shelf time → proposed price-table changes (planned) | Till, manager | Manager approves every price-table change |
+| 7 | Sale: item found by barcode/ID on the Inventory page, sold price and days on shelf recorded (manual stand-in for the till) | Employee | — |
+| 8 | Learn: suggested vs. final vs. sold price → proposed price-table changes (planned) | Manager | Manager approves every price-table change |
 
 Key design decision, based on measurement: in a first version the AI also decided triage and condition. It
 agreed with the human sorters on only 21% of items and found none of the 13 stained garments, because stains,
@@ -66,6 +67,7 @@ size 67% correct), and the person holding the item makes every judgement.
 - **Structured product record** per item in the database: ID, store, photos, AI fields with confidence, the
   employee's corrections, sorting decision, condition, defects, suggested price with reason and price-table version,
   final price with reason, label metadata. Used by staff and, aggregated, by managers.
+- **Inventory view:** all items with status, stock figures (on shelf, shelf value, sold, revenue, days on shelf) and CSV export, for store managers.
 - **Printable barcode price label** (PNG, 50×30 mm, Code128 of the item ID) for the shelf and till.
 - **Price history export (CSV):** suggested vs. final (vs. sold, when connected) price per item, for managers
   and price-table calibration.
