@@ -26,7 +26,7 @@ reliability and recalibrate its prices from its own data.
 | 3 | Identify | AI (GAIK) | Photos → structured product record with a confidence score and reason per field. Fields below 0.6 confidence are left blank, not guessed. Flags possible personal items (name tags, receipts). | **Works** |
 | 2 | Sort ◆ | Employee | Picks Reuse / Export / Repair / Recycle, condition A/B/C and defects, and confirms or corrects the AI record. Each correction is logged as an override. No AI triage hint is shown (see results). | **Works** |
 | 4 | Price | Rule (no AI) | Store price table: base price per type × brand tier × condition − defects, rounded down to a store price point, with a one-line reason. Premium brand + condition A → flagged as possible high-value. | **Works** (price table is synthetic) |
-| 5 | Approve ◆ | Employee | Accept with one click, or pick another price point; any change requires a reason. High-value items can go to online sale / expert instead of the shelf. | **Works** |
+| 5 | Approve ◆ | Employee | Accept the pre-filled suggestion with one click, or type any other price (€0.50–5000); any change requires a reason, and the percentage change is logged. High-value items can go to online sale / expert instead of the shelf. | **Works** |
 | 6 | Label | System | 50×30 mm PNG label: price, brand, size, description, Code128 barcode of the item ID, store code. Download/print. | **Works** (no printer integration) |
 | 7 | Sale | Till | Scan barcode at the till → sold price + days on shelf. | Not built |
 | 8 | Learn | Manager ◆ | Compare suggested vs final vs sold price per type/brand tier → propose price-table changes; the manager approves. | Not built (data model ready: `price_history()` export) |
@@ -118,7 +118,7 @@ image) are rejected with a message and change nothing; the database update is on
   written in `solution/whisper_server/`, but not deployed or connected to the app).
 - **Scope:** clothing only (the sample dataset is clothing); other goods (ceramics, books, electronics) would
   need their own fields and price tables.
-- **Known issue:** rounding down to price points can be strict (e.g. €7.56 → €5); the employee can raise it.
+- **Known issue:** the suggestion rounds down to a price point, which can be strict (e.g. €7.56 → €5); the employee can type a higher price.
 
 ## Repository layout
 

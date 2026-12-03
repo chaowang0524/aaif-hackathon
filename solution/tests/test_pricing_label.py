@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from intake import create_intake, get_item, update_item  # noqa: E402
 from label import LabelError, label_item  # noqa: E402
 from pricing import (  # noqa: E402
-    PRICE_POINTS, PricingError, approve_price, load_table, price_history, price_item, send_to_expert,
+    PRICE_POINTS, PricingError, approve_price, fmt_eur, load_table, price_history, price_item, send_to_expert,
     snap_down, suggest_price,
 )
 
@@ -93,15 +93,28 @@ def test_change_requires_reason(sorted_item, tmp_path):
         approve_price(sorted_item.item_id, 8, reason="other", root=tmp_path)  # 'other' needs a note
     assert get_item(sorted_item.item_id, tmp_path).status == "to_price"
     a = approve_price(sorted_item.item_id, 8, reason="seasonal demand", root=tmp_path).extra["approval"]
-    assert (a["changed"], a["steps"], a["reason"]) == (True, 1, "seasonal demand")
+    assert (a["changed"], a["change_pct"], a["reason"]) == (True, 60.0, "seasonal demand")
 
 
-def test_price_must_be_a_price_point_and_item_must_be_priced(sorted_item, tmp_path):
+def test_free_price_is_accepted_within_bounds_and_item_must_be_priced(sorted_item, tmp_path):
     with pytest.raises(PricingError):
         approve_price(sorted_item.item_id, 5, root=tmp_path)  # no suggestion yet
     price_item(sorted_item.item_id, tmp_path)
-    with pytest.raises(PricingError):
-        approve_price(sorted_item.item_id, 7, reason="seasonal demand", root=tmp_path)
+    for bad in (0, -3, 100_000, "abc"):
+        with pytest.raises(PricingError):
+            approve_price(sorted_item.item_id, bad, reason="seasonal demand", root=tmp_path)
+    a = approve_price(sorted_item.item_id, 6.499, reason="seasonal demand", root=tmp_path).extra["approval"]
+    assert (a["final"], a["changed"]) == (6.5, True)
+
+
+def test_accepting_suggestion_as_float_is_not_a_change(sorted_item, tmp_path):
+    price_item(sorted_item.item_id, tmp_path)
+    a = approve_price(sorted_item.item_id, 5.0, root=tmp_path).extra["approval"]  # number_input sends floats
+    assert (a["final"], a["changed"]) == (5, False)
+
+
+def test_fmt_eur():
+    assert (fmt_eur(8), fmt_eur(7.5), fmt_eur(6.0)) == ("€8", "€7.50", "€6")
 
 
 def test_expert_route_skips_label(sorted_item, tmp_path):

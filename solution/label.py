@@ -19,6 +19,7 @@ from barcode.writer import ImageWriter
 from PIL import Image, ImageDraw, ImageFont
 
 from intake import IntakeItem, data_dir, get_item, update_item
+from pricing import fmt_eur
 
 DPI = 300
 W, H = 591, 354  # 50 × 30 mm at 300 dpi
@@ -53,9 +54,12 @@ def render_label(item: IntakeItem) -> bytes:
     d = ImageDraw.Draw(img)
     pad = 16
 
-    price = f"€{approval['final']}"
-    d.text((pad, pad - 6), price, font=_font(96), fill="black")
-    side_x = pad + int(d.textlength(price, font=_font(96))) + 20
+    price = fmt_eur(approval["final"])
+    size_px = 96
+    while size_px > 40 and d.textlength(price, font=_font(size_px)) > 0.6 * W:  # long prices shrink
+        size_px -= 4
+    d.text((pad, pad - 6 + (96 - size_px) // 2), price, font=_font(size_px), fill="black")
+    side_x = pad + int(d.textlength(price, font=_font(size_px))) + 20
     d.text((side_x, pad + 8), _fit(d, rec.get("brand") or "", _font(30), W - side_x - pad),
            font=_font(30), fill="black")
     size = rec.get("size")

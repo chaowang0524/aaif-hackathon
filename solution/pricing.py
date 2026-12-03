@@ -4,7 +4,7 @@ Stage 4 `price_item`: the store's price table (base price per garment type, bran
 employee's condition grade and defects give a suggested price point plus a one-line reason. The AI
 never invents a price: it only supplied the garment type and brand, which the employee confirmed.
 
-Stage 5 `approve_price` ◆: the employee accepts the suggestion or picks another price point. Any change
+Stage 5 `approve_price` ◆: the employee accepts the suggestion or types any other price. Any change
 needs a reason. Suggested, final (and later sold) price are all kept on the item, so the store can measure
 how good the suggestions are and recalibrate the table from its own sales (see `price_history`).
 
@@ -23,7 +23,8 @@ from pathlib import Path
 
 from intake import get_item, list_items, update_item
 
-PRICE_POINTS = [2, 3, 5, 8, 10, 15, 20, 30, 50]  # EUR; labels only ever show one of these
+PRICE_POINTS = [2, 3, 5, 8, 10, 15, 20, 30, 50]  # EUR; suggestions are snapped to these
+MIN_PRICE, MAX_PRICE = 0.5, 5000.0  # the employee may set any price in this range (sanity bounds)
 TIER_MULT = {"budget": 1.0, "mid": 1.5, "premium": 2.5}
 COND_MULT = {"A": 1.0, "B": 0.7, "C": 0.5}
 DEFECT_CUT, MAX_DEFECT_CUT = 0.10, 0.30
@@ -141,15 +142,21 @@ def price_item(item_id: str, root: Path | None = None) -> dict:
     return pricing
 
 
-def approve_price(item_id: str, final_price: int, reason: str | None = None, note: str = "",
+def approve_price(item_id: str, final_price: float, reason: str | None = None, note: str = "",
                   root: Path | None = None):
     """Stage 5 ◆: the employee's decision. A change from the suggestion requires a reason."""
     item = get_item(item_id, root)
     pricing = item.extra.get("pricing")
     if item.status != "to_price" or not pricing:
         raise PricingError("Item has no price suggestion to approve")
-    if final_price not in PRICE_POINTS:
-        raise PricingError(f"€{final_price} is not a store price point {PRICE_POINTS}")
+    try:
+        final_price = round(float(final_price), 2)
+    except (TypeError, ValueError):
+        raise PricingError("Enter the final price as a number") from None
+    if not MIN_PRICE <= final_price <= MAX_PRICE:
+        raise PricingError(f"Price must be between €{MIN_PRICE:g} and €{MAX_PRICE:g}")
+    if final_price.is_integer():
+        final_price = int(final_price)
     changed = final_price != pricing["price"]
     if changed and reason not in OVERRIDE_REASONS:
         raise PricingError("Changing the suggested price needs a reason")
@@ -159,7 +166,7 @@ def approve_price(item_id: str, final_price: int, reason: str | None = None, not
         "suggested": pricing["price"],
         "final": final_price,
         "changed": changed,
-        "steps": PRICE_POINTS.index(final_price) - PRICE_POINTS.index(pricing["price"]),
+        "change_pct": round(100 * (final_price - pricing["price"]) / pricing["price"], 1),
         "reason": reason if changed else None,
         "note": note.strip() if changed else "",
         "price_table_version": pricing["price_table_version"],
@@ -200,6 +207,11 @@ def price_history(root: Path | None = None, limit: int = 10_000) -> list[dict]:
             "sold_price": sale.get("sold_price"), "sold_at": sale.get("sold_at"),
         })
     return rows
+
+
+def fmt_eur(price) -> str:
+    """€8 for whole euros, €7.50 otherwise."""
+    return f"€{price:g}" if float(price).is_integer() else f"€{price:.2f}"
 
 
 def _now() -> str:

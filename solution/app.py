@@ -14,8 +14,8 @@ import streamlit as st
 from identify import CATEGORIES, GARMENT_TYPES, identify_item
 from intake import PHOTO_SLOTS, STORES, IntakeError, create_intake, get_item, list_items
 from label import LabelError, label_item
-from pricing import (OVERRIDE_REASONS, PRICE_POINTS, PricingError, approve_price, price_history, price_item,
-                     send_to_expert)
+from pricing import (MAX_PRICE, MIN_PRICE, OVERRIDE_REASONS, PricingError, approve_price, fmt_eur, price_history,
+                     price_item, send_to_expert)
 from sorting import CONDITION, DEFECTS, TRIAGE, SortingError, record_sorting
 
 SAMPLES = Path(__file__).resolve().parent.parent / "context-data" / "sample-inputs" / "garments"
@@ -188,11 +188,10 @@ if current and get_item(current).status in PRICE_STAGES:
                 st.warning("Possible high-value item (premium brand, like new): consider online sale or an "
                            "expert check instead of the shelf.")
 
-            i = PRICE_POINTS.index(pricing["price"])
-            options = PRICE_POINTS[max(i - 2, 0): i + 3]
             with st.form("approve"):
-                final = st.radio("Final price (€)", options, index=options.index(pricing["price"]),
-                                 horizontal=True, format_func=lambda p: f"€{p}")
+                final = st.number_input("Final price (€)", min_value=MIN_PRICE, max_value=MAX_PRICE,
+                                        value=float(pricing["price"]), step=0.5, format="%.2f",
+                                        help="Pre-filled with the suggestion. Type any price you decide on.")
                 reason = st.selectbox("Reason, if you change the price", OVERRIDE_REASONS, index=None)
                 note = st.text_input("Note (required for 'other')", max_chars=200)
                 b1, b2 = st.columns(2)
@@ -215,8 +214,9 @@ if current and get_item(current).status in PRICE_STAGES:
 
     else:
         a = item.extra.get("approval", {})
-        changed = f" (changed from €{a['suggested']}: {a['reason']})" if a.get("changed") else " (suggestion accepted)"
-        st.success(f"Approved at **€{a.get('final')}**{changed}.")
+        changed = (f" (changed from {fmt_eur(a['suggested'])}: {a['reason']})" if a.get("changed")
+                   else " (suggestion accepted)")
+        st.success(f"Approved at **{fmt_eur(a.get('final'))}**{changed}.")
         st.title("6 · Label")
         if item.status == "approved":  # e.g. label rendering failed earlier: retry
             if st.button("Create label"):
