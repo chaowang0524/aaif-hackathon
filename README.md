@@ -28,8 +28,10 @@ reliability and recalibrate its prices from its own data.
 | 4 | Price | Rule (no AI) | Store price table: base price per type × brand tier × condition − defects, rounded down to a store price point, with a one-line reason. Premium brand + condition A → flagged as possible high-value. | **Works** (price table is synthetic) |
 | 5 | Approve ◆ | Employee | Accept the pre-filled suggestion with one click, or type any other price (€0.50–5000); any change requires a reason, and the percentage change is logged. High-value items can go to online sale / expert instead of the shelf. | **Works** |
 | 6 | Label | System | 50×30 mm PNG label: price, brand, size, description, Code128 barcode of the item ID, store code. Download/print. | **Works** (no printer integration) |
-| 7 | Sale | Till | Scan barcode at the till → sold price + days on shelf. | Not built |
+| 7 | Sale | Till | Scan barcode at the till → sold price + days on shelf. | **Manual stand-in:** *Inventory* page → find item by ID → *Mark as sold*. No till integration |
 | 8 | Learn | Manager ◆ | Compare suggested vs final vs sold price per type/brand tier → propose price-table changes; the manager approves. | Not built (data model ready: `price_history()` export) |
+
+**Inventory page** (`solution/pages/2_Inventory.py`, backend `inventory.py`): every item with its status (waiting for price, on shelf, sold, export, recycle…), filters and search, stock figures (items on shelf, shelf value, sold, revenue, median days on shelf), CSV export, and item lookup by barcode/ID with photos, record, price history and label.
 
 The stage order on screen is 1 → 3 → 2: the AI identification runs right after the photos, so the
 employee sees the pre-filled record while sorting.
@@ -76,7 +78,7 @@ export VERDA_KIMI=...                 # optional, key for the vision model
 
 .venv/bin/python solution/smoke_test.py          # backend check
 .venv/bin/streamlit run solution/app.py          # demo UI → http://localhost:8501
-.venv/bin/python -m pytest solution/tests -q     # 30 tests, no network needed
+.venv/bin/python -m pytest solution/tests -q     # 38 tests, no network needed
 ```
 
 | Command | Output |
@@ -108,11 +110,11 @@ image) are rejected with a message and change nothing; the database update is on
 
 ## Status and limitations
 
-- **Works:** stages 1–6 in the Streamlit UI and as tested Python modules (`intake.py`, `identify.py`,
+- **Works:** stages 1–6 and the inventory page in the Streamlit UI and as tested Python modules (`intake.py`, `identify.py`,
   `sorting.py`, `pricing.py`, `label.py`); the live demo; the measured evaluation above.
 - **Synthetic / simulated:** the price table and brand tiers (`context-data/reference-data/`, invented, not a real
   store's prices); the employee's choices in `demo_stages_4_6.py`.
-- **Not built:** till integration and sold prices (stage 7); price-table recalibration from sales (stage 8;
+- **Not built:** till integration (stage 7 sales are entered by hand on the Inventory page); price-table recalibration from sales (stage 8;
   the per-item suggested/final price history it needs is recorded and exportable); real printer integration;
   multi-store sync; voice remarks (a self-hosted Whisper server for GAIK's `whisper_local` transcriber is
   written in `solution/whisper_server/`, but not deployed or connected to the app).
@@ -124,7 +126,7 @@ image) are rejected with a message and change nothing; the database update is on
 
 | Path | Content |
 |---|---|
-| `solution/` | App (`app.py`), stage modules, model config (`gaik_llm.py`), evaluation scripts, `tests/`, `experiments/` (the v1 AI-triage experiment), `whisper_server/` (not deployed) |
+| `solution/` | App (`app.py`, `pages/2_Inventory.py`), stage modules, model config (`gaik_llm.py`), evaluation scripts, `tests/`, `experiments/` (the v1 AI-triage experiment), `whisper_server/` (not deployed) |
 | `context-data/sample-inputs/` | 24 sample garments (photos) + human ground truth |
 | `context-data/reference-data/` | Synthetic price table and brand tiers |
 | `sample-outputs/` | Actual outputs: identification results, evaluations, a generated label; see its README |

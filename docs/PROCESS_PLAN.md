@@ -13,7 +13,7 @@ exceptions. The AI classifies; the store's own price table prices; the employee 
 | 4 | Price | Deterministic: the store price table maps (category, brand tier, condition) → price point (€1, 2, 3, 5, 8, 10, 15, …). AI never invents a price. Shows the reason ("Arabia mug, guideline €4–8, cond. B → €6"). | — | **done** (`pricing.py`, `label.py`, `app.py`) |
 | 5 | Approve ◆ | Accept in one tap, or type any price. Every override is logged with its reason and % change. | Any change from the suggestion needs a reason. A possible high-value item (designer, antique) goes to an expert or online sales. | **done** (`pricing.py`, `label.py`, `app.py`) |
 | 6 | Label | Unique item ID + barcode price label (PNG/PDF); record saved to the product DB (SQLite). | — | **done** (`pricing.py`, `label.py`, `app.py`) |
-| 7 | Shelf → sale | Barcode scanned at the till → sold price and days on shelf logged. | — | planned (simulated in demo) |
+| 7 | Shelf → sale | Barcode scanned at the till → sold price and days on shelf logged. | — | **manual stand-in** (Inventory page, `inventory.py`) |
 | 8 | Learn | Sell-through and override data suggest markdowns for slow items and adjustments to the price table. | Manager approves price-table changes. | planned (simulated in demo) |
 
 ## Data
