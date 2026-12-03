@@ -1,0 +1,28 @@
+# SYNTHETIC demo brand tiers: an illustrative grouping for the hackathon, not an official classification.
+# Brands not listed here (or blank / unknown brands) count as "budget".
+brand,tier
+H&M,budget
+Lindex,budget
+KappAhl,budget
+Gina Tricot,budget
+Ellos,budget
+Bik Bok,budget
+Cubus,budget
+Mywear,budget
+Dressmann,budget
+Primark,budget
+Zara,mid
+Esprit,mid
+Vero Moda,mid
+Only,mid
+Indiska,mid
+Mango,mid
+Jack & Jones,mid
+Levi's,mid
+Tommy Hilfiger,premium
+Filippa K,premium
+Marimekko,premium
+Acne Studios,premium
+Hugo Boss,premium
+Ralph Lauren,premium
+Calvin Klein,premium

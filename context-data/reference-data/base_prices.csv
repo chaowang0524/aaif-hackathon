@@ -1,0 +1,25 @@
+# SYNTHETIC demo price table: invented for the hackathon, not the Salvation Army Foundation's real prices.
+# price_table_version: v1-synthetic-2026-12-03
+# Base shelf price in EUR for a budget-brand garment in condition A, before defects.
+garment_type,base_price_eur
+Top,5
+T-shirt,4
+Tank top,3
+Blouse,6
+Shirt,6
+Tunic,6
+Sweater,8
+Cardigan,8
+Hoodie,8
+Training top,5
+Blazer,12
+Jacket,15
+Coat,20
+Dress,10
+Skirt,6
+Trousers,8
+Jeans,10
+Shorts,5
+Pajamas,4
+Nightgown,4
+Other,5

@@ -1,0 +1,54 @@
+{
+  "item_id": "HEL01-261203-0001",
+  "status": "labelled",
+  "sorting": {
+    "triage": "Reuse",
+    "condition": "B",
+    "defects": [
+      "stain"
+    ],
+    "record": {
+      "garment_type": "Sweater",
+      "category": "",
+      "brand": "ZARA",
+      "size": "EUR S / USA S / MEX 26",
+      "material": null,
+      "colors": [
+        "black"
+      ],
+      "pattern": "plain",
+      "description": "Black long-sleeve sweater",
+      "personal_items_visible": false
+    },
+    "decided_by": "employee (simulated in this script)"
+  },
+  "pricing": {
+    "price": 5,
+    "range": [
+      3,
+      8
+    ],
+    "raw": 7.56,
+    "tier": "mid",
+    "reason": "Sweater €8 × mid brand (ZARA) ×1.5 × cond. B ×0.7 − 1 defect (10%) = €7.56 → €5",
+    "high_value": false,
+    "price_table_version": "v1-synthetic-2026-12-03",
+    "computed_at": "2026-12-03T13:19:32"
+  },
+  "approval": {
+    "suggested": 5,
+    "final": 5,
+    "changed": false,
+    "steps": 0,
+    "reason": null,
+    "note": "",
+    "price_table_version": "v1-synthetic-2026-12-03",
+    "decided_by": "employee",
+    "decided_at": "2026-12-03T13:19:32"
+  },
+  "label": {
+    "path": "sample-outputs/labels/31679_label.png",
+    "labelled_at": "2026-12-03T13:19:32",
+    "generated_count": 1
+  }
+}

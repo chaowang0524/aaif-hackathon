@@ -1,15 +1,21 @@
 """Sorting-station demo UI. Run: .venv/bin/streamlit run solution/app.py
 
 Flow: 1 Intake (photos + remark) → 3 AI identification (pre-fills the product record) →
-2 the employee sorts (triage, condition, defects) and confirms or corrects the record.
+2 the employee sorts (triage, condition, defects) and confirms or corrects the record →
+4 price suggestion from the store price table → 5 the employee approves or changes it → 6 barcode label.
 """
 
+import csv
+import io
 from pathlib import Path
 
 import streamlit as st
 
 from identify import CATEGORIES, GARMENT_TYPES, identify_item
 from intake import PHOTO_SLOTS, STORES, IntakeError, create_intake, get_item, list_items
+from label import LabelError, label_item
+from pricing import (OVERRIDE_REASONS, PRICE_POINTS, PricingError, approve_price, price_history, price_item,
+                     send_to_expert)
 from sorting import CONDITION, DEFECTS, TRIAGE, SortingError, record_sorting
 
 SAMPLES = Path(__file__).resolve().parent.parent / "context-data" / "sample-inputs" / "garments"
@@ -156,6 +162,83 @@ if current:
                 else:
                     st.rerun()
 
+# --------------------------------------------------------------------------- 4–6 · Price, approve, label
+PRICE_STAGES = ("to_price", "approved", "labelled", "expert_review")
+if current and get_item(current).status in PRICE_STAGES:
+    st.divider()
+    item = get_item(current)
+    st.title(f"4 · Price & 5 · Approve — {item.item_id}")
+    st.caption("The price comes from the store's price table (SYNTHETIC demo table), not from the AI. "
+               "You make the final decision.")
+
+    if item.status == "to_price":
+        pricing = item.extra.get("pricing")
+        if not pricing:
+            try:
+                pricing = price_item(item.item_id)
+            except PricingError as e:
+                st.error(str(e))
+        if pricing:
+            c1, c2 = st.columns([1, 2])
+            c1.metric("Suggested price", f"€{pricing['price']}",
+                      help=f"Guideline €{pricing['range'][0]}–{pricing['range'][1]}")
+            c2.write(f"**Why:** {pricing['reason']}")
+            c2.caption(f"Price table {pricing['price_table_version']}")
+            if pricing["high_value"]:
+                st.warning("Possible high-value item (premium brand, like new): consider online sale or an "
+                           "expert check instead of the shelf.")
+
+            i = PRICE_POINTS.index(pricing["price"])
+            options = PRICE_POINTS[max(i - 2, 0): i + 3]
+            with st.form("approve"):
+                final = st.radio("Final price (€)", options, index=options.index(pricing["price"]),
+                                 horizontal=True, format_func=lambda p: f"€{p}")
+                reason = st.selectbox("Reason, if you change the price", OVERRIDE_REASONS, index=None)
+                note = st.text_input("Note (required for 'other')", max_chars=200)
+                b1, b2 = st.columns(2)
+                ok = b1.form_submit_button("Approve price", type="primary")
+                expert = b2.form_submit_button("Send to online / expert", disabled=not pricing["high_value"])
+            if ok or expert:
+                try:
+                    if expert:
+                        send_to_expert(item.item_id, note)
+                    else:
+                        approve_price(item.item_id, final, reason, note)
+                        label_item(item.item_id)  # stage 6 follows the approval directly
+                except (PricingError, LabelError) as e:
+                    st.error(str(e))
+                else:
+                    st.rerun()
+
+    elif item.status == "expert_review":
+        st.info("Sent to online sales / expert review. No shelf label printed.")
+
+    else:
+        a = item.extra.get("approval", {})
+        changed = f" (changed from €{a['suggested']}: {a['reason']})" if a.get("changed") else " (suggestion accepted)"
+        st.success(f"Approved at **€{a.get('final')}**{changed}.")
+        st.title("6 · Label")
+        if item.status == "approved":  # e.g. label rendering failed earlier: retry
+            if st.button("Create label"):
+                try:
+                    label_item(item.item_id)
+                except LabelError as e:
+                    st.error(str(e))
+                else:
+                    st.rerun()
+        else:
+            path = Path(item.extra["label"]["path"])
+            if path.exists():
+                st.image(str(path), width=400)
+                st.download_button("Download label (PNG, 50×30 mm)", path.read_bytes(),
+                                   file_name=f"{item.item_id}.png", mime="image/png")
+                st.caption("No printer integration in this demo: print the PNG on a label printer.")
+            else:
+                st.warning("Label file missing on disk.")
+                if st.button("Recreate label"):
+                    label_item(item.item_id)
+                    st.rerun()
+
 # --------------------------------------------------------------------------- Recent items
 st.divider()
 st.subheader("Recent items")
@@ -167,8 +250,26 @@ if items:
           .get("garment_type"),
           "triage": i.extra.get("sorting", {}).get("triage"),
           "AI fields corrected": len(i.extra.get("sorting", {}).get("overrides", {})),
+          "suggested €": (i.extra.get("pricing") or {}).get("price"),
+          "final €": (i.extra.get("approval") or {}).get("final"),
           "remark": i.remark, "source": i.source_ref} for i in items],
         hide_index=True, width="stretch",
     )
 else:
     st.caption("No items yet.")
+
+history = price_history()
+if history:
+    st.subheader("Price history")
+    changed = [r for r in history if r["changed"] is not None]
+    if changed:
+        rate = sum(r["changed"] for r in changed) / len(changed)
+        st.metric("Price overrides", f"{rate:.0%}", help=f"{len(changed)} approved prices; share the employee changed")
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(history[0]))
+    w.writeheader()
+    w.writerows(history)
+    st.download_button("Download price history (CSV)", buf.getvalue(), file_name="price_history.csv",
+                       mime="text/csv")
+    st.caption("Suggested vs final price per item, with the price-table version. `sold_price` stays empty "
+               "until till data is connected (not built yet).")
