@@ -41,8 +41,16 @@ def inventory_rows(root: Path | None = None) -> list[dict]:
             "price_changed": a.get("changed"), "labelled_at": label.get("labelled_at"),
             "sold_eur": sale.get("sold_price"), "sold_at": sale.get("sold_at"),
             "days_on_shelf": sale.get("days_on_shelf"), "ai_fields_corrected": len(s.get("overrides") or {}),
+            "age_days": _age(label.get("labelled_at")) if it.status == "labelled" else None,
         })
     return rows
+
+
+def _age(ts: str | None) -> int | None:
+    try:
+        return max((datetime.now() - datetime.fromisoformat(ts)).days, 0)
+    except (TypeError, ValueError):
+        return None
 
 
 def summary(rows: list[dict]) -> dict:

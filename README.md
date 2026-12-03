@@ -58,7 +58,7 @@ What this means in practice:
 | 7 | Sale | Till | Scan barcode at the till → sold price + days on shelf. | **Manual stand-in:** *Inventory* page → find item by ID → *Mark as sold*. No till integration |
 | 8 | Learn | Manager ◆ | Compare suggested vs final vs sold price per type/brand tier → propose price-table changes; the manager approves. | Not built (data model ready: `price_history()` export) |
 
-**Inventory page** (`solution/pages/2_Inventory.py`, backend `inventory.py`): every item with its status (waiting for price, on shelf, sold, export, recycle…), filters and search, stock figures (items on shelf, shelf value, sold, revenue, median days on shelf), CSV export, and item lookup by barcode/ID with photos, record, price history and label.
+**Inventory page** (`solution/inventory_page.py`, the landing page, backend `inventory.py`): every item with its status (waiting for price, on shelf, sold, export, recycle…), filters and search, work-queue backlog, slow-stock list (markdown candidates, manager decides), stock / median price / sell-through per type, stock figures (items on shelf, shelf value, sold, revenue, median days on shelf), CSV export, and item lookup by barcode/ID with photos, record, price history and label.
 
 **Why this order (v3):** in v2 the sorter photographed every garment, waited about 10 s for the AI, then
 checked the record and sorted. That saved little time over manual work. Now the human makes the in-hand
@@ -161,7 +161,7 @@ image) are rejected with a message and change nothing; the database update is on
 
 | Path | Content |
 |---|---|
-| `solution/` | App (`app.py`, `pages/2_Inventory.py`), stage modules, model config (`gaik_llm.py`), evaluation scripts, `tests/`, `experiments/` (the v1 AI-triage experiment), `whisper_server/` (not deployed) |
+| `solution/` | App (`app.py` navigation → `inventory_page.py`, `registration.py`), stage modules, model config (`gaik_llm.py`), evaluation scripts, `tests/`, `experiments/` (the v1 AI-triage experiment), `whisper_server/` (not deployed) |
 | `context-data/sample-inputs/` | 24 sample garments (photos) + human ground truth |
 | `context-data/reference-data/` | Synthetic price table and brand tiers |
 | `sample-outputs/` | Actual outputs: identification results, evaluations, a generated label; see its README |

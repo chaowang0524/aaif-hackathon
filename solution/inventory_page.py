@@ -10,9 +10,11 @@ from intake import STORES, get_item
 from inventory import STATUS_LABELS, InventoryError, inventory_rows, record_sale, summary
 from pricing import MAX_PRICE, fmt_eur
 
-st.set_page_config(page_title="Inventory", layout="wide")
+
 st.title("Inventory")
-st.caption("The product database built by the sorting station: every item, its record, price and status.")
+st.caption("Today, hundreds of thousands of donated items a year are priced and labelled by hand with no item-level "
+           "record. Every item registered at the sorting station lands here: what it is, its price and why, "
+           "where it is in the workflow, and whether it sold.")
 
 rows = inventory_rows()
 if not rows:
@@ -42,6 +44,43 @@ c[3].metric("Sold", k["sold"])
 c[4].metric("Revenue", fmt_eur(k["revenue_eur"]))
 c[5].metric("Median days on shelf", k["median_days_on_shelf"] if k["median_days_on_shelf"] is not None else "–")
 
+# --------------------------------------------------------------------------- What the database shows
+WORK = ["Waiting for photo", "Waiting for AI", "Waiting for review", "Waiting for review (AI failed)",
+        "Waiting for price", "Price approved", "Expert / online"]
+t1, t2, t3 = st.tabs(["Work queue", "Slow stock", "By type"])
+with t1:
+    st.caption("Items still in the workflow, so the store manager sees the backlog at a glance.")
+    counts = {s: sum(r["status"] == s for r in view) for s in WORK}
+    st.bar_chart({k: v for k, v in counts.items() if v} or {"(empty)": 0}, horizontal=True)
+with t2:
+    days = st.slider("On shelf longer than (days)", 7, 90, 30)
+    slow = [r for r in view if r["age_days"] is not None and r["age_days"] >= days]
+    st.caption(f"{len(slow)} item(s) on the shelf ≥ {days} days: candidates for a markdown or a move to "
+               "another store. The manager decides; nothing changes automatically.")
+    if slow:
+        st.dataframe(sorted(slow, key=lambda r: -r["age_days"]), hide_index=True, width="stretch",
+                     column_order=["item_id", "store", "type", "brand", "final_eur", "age_days"])
+with t3:
+    by = {}
+    for r in view:
+        if r["type"]:
+            b = by.setdefault(r["type"], {"type": r["type"], "items": 0, "on_shelf": 0, "sold": 0, "_p": []})
+            b["items"] += 1
+            b["on_shelf"] += r["status"] == "On shelf"
+            b["sold"] += r["status"] == "Sold"
+            if r["final_eur"] is not None:
+                b["_p"].append(r["final_eur"])
+    table = []
+    for b in sorted(by.values(), key=lambda b: -b["items"]):
+        ps = sorted(b.pop("_p"))
+        b["median_price_eur"] = ps[len(ps) // 2] if ps else None
+        b["sell_through_%"] = round(100 * b["sold"] / (b["sold"] + b["on_shelf"])) if b["sold"] + b["on_shelf"] else None
+        table.append(b)
+    st.caption("Stock, median approved price and sell-through per garment type: the reference prices "
+               "the brief says are missing, built from the stores' own data.")
+    st.dataframe(table, hide_index=True, width="stretch")
+
+st.subheader("All items")
 st.dataframe(view, hide_index=True, width="stretch",
              column_order=["item_id", "store", "status", "type", "brand", "size", "condition", "description",
                            "suggested_eur", "final_eur", "sold_eur", "days_on_shelf", "registered"])
