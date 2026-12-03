@@ -1,11 +1,15 @@
 # Optional demonstration
 
-Video or live application URL: [Link]
+Live application URL: http://135.181.63.172:8501 (temporary: runs on a rented instance during the hackathon
+and judging, then shut down)
 
-Reviewer access: [Instructions, without credentials]
+Reviewer access: open the link, no login. Keep *Photo source = Sample garment*, pick a garment, then
+**Register item** → check the AI-filled record → choose *Reuse*, a condition and any defects → **Confirm** →
+approve or change the price → download the label. "Recent items" and "Price history" at the bottom show
+the records and the override rate.
 
-What it demonstrates: [Brief description]
+What it demonstrates: stages 1–6 of the workflow in the README (photo → AI product record → employee sorting →
+price suggestion → employee approval → barcode label), with real AI calls (Kimi vision model via GAIK `VisionExtractor`).
 
-Known limitations: [Fill in]
-
-Delete this file if you are not providing a demonstration. A demo supplements the submitted artifacts; it does not replace them.
+Known limitations: synthetic price table; shared demo database (other visitors' items appear in the lists);
+no printer, till or sales integration; voice input not connected. Please don't upload photos of people.
