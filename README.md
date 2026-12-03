@@ -17,6 +17,31 @@ reliability and recalibrate its prices from its own data.
 - **Development approach:** code-based (Python, GAIK toolkit, Streamlit)
 - **Use-case canvas:** [`docs/USE_CASE_CANVAS.md`](docs/USE_CASE_CANVAS.md) · process design: [`docs/PROCESS_PLAN.md`](docs/PROCESS_PLAN.md)
 
+## Design principle: AI only where it does the job better
+
+This project is not about adding AI to a workflow. It is about redesigning the sorting workflow, and the AI
+is placed only where it does a step better than the people or the rules. Each step was assigned by asking who
+can do it best, using our own measurements:
+
+| Step | Done by | Why not the other way round |
+|---|---|---|
+| Triage and condition | **Employee**, garment in hand | We tested AI triage: it agreed with human sorters on **21%** of items and spotted **0 of 13** stains. Stains, smell and pilling aren't visible in a photo. So the AI was **removed** from this step, and no AI hint is shown, because a weak hint would anchor the decision. |
+| Brand, size, material, description | **AI** (GAIK `VisionExtractor`), in a batch | Reading a care label is easy for a person, but typing it into a database for every item is the cost that stops stores from having item records. The AI turns label photos into a structured record (brand correct **73%** of the time when shown, unsure fields left blank). The batch runs in the background, so nobody waits for it. |
+| Price suggestion | **Rule**: the store's own price table | Prices must be explainable and set by the store. An LLM price would be unexplainable, and we have no sales data to check it against. |
+| Final price, label, record review | **Employee** | The employee always decides; every AI correction and price override is logged. |
+
+What this means in practice:
+- **Items that don't need a record don't get AI.** Export, repair and recycle items cost no photo and no
+  model call; only items going on the shelf are photographed.
+- **The workflow works without the AI.** If the model is down, items go to review and the record is typed by
+  hand; sorting, pricing and labels don't depend on it.
+- **The design changed when the data said so.** v1 gave the AI triage. v2 limited it to identification but kept
+  the sorter waiting about 10 s per item. v3 (current) moves the AI out of the sorter's path entirely. See
+  [Measured results](#measured-results-24-sample-garments-actual) below.
+- **The AI's value is the data and the decisions it enables** (an item database, spotting premium brands,
+  stock and price history), **not speed for its own sake.** Time per item vs. manual sorting has not been
+  measured yet; it is the first pilot metric.
+
 ## Workflow
 
 ◆ = human decision point. The employee always makes the final price decision.
