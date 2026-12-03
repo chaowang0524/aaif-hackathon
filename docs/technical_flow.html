@@ -73,7 +73,14 @@
   .todo { border-style: dashed; border-top-style: dashed; opacity: .75; }
 
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 1000px) {
+  @page { size: A4 landscape; margin: 8mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fff; }
+    .card, .db { box-shadow: none !important; }
+    body { padding: 0; zoom: 0.78; }
+  }
+  @media screen and (max-width: 1000px) {
     .flow, .down { grid-template-columns: repeat(2, 1fr); }
     .step .card::after, .down { display: none; }
     .db { grid-template-columns: 1fr; }
